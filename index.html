@@ -8,51 +8,45 @@
 <meta property="og:title" content='中原由貴 "DNA" | YOSHIKI NAKAHARA'>
 <meta property="og:description" content="BLACK COMBAT FIGHTER — 総合格闘家 中原由貴オフィシャルサイト">
 <meta property="og:type" content="website">
+<meta property="og:image" content="hero-portrait.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="style.css">
 <style>
-/* ================= GRUNGE BASE ================= */
-body{background:#0c0b0b}
-.noise::after{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-  opacity:.07;mix-blend-mode:overlay;
-}
-/* red splatter edge */
-.splatter::before{
-  content:'';position:absolute;left:0;top:0;bottom:0;width:min(26vw,300px);
-  background:
-    radial-gradient(ellipse 60% 34% at 4% 18%, rgba(190,10,5,.55), transparent 70%),
-    radial-gradient(ellipse 42% 22% at 0% 48%, rgba(160,8,4,.45), transparent 70%),
-    radial-gradient(ellipse 55% 30% at 6% 80%, rgba(140,6,3,.4), transparent 72%),
-    radial-gradient(ellipse 22% 10% at 14% 34%, rgba(225,6,0,.35), transparent 75%);
-  filter:blur(2px);
-  pointer-events:none;
-}
-
 /* ================= HERO ================= */
 .hero{
   position:relative;
   min-height:100svh;
   display:flex;align-items:center;
-  padding:120px 20px 70px;
+  padding:130px 22px 80px;
   overflow:hidden;
+  background:var(--bg);
 }
-#helix{position:absolute;inset:0;width:100%;height:100%;opacity:.45}
+#helix{position:absolute;inset:0;width:100%;height:100%;opacity:.45;z-index:1}
 .hero-inner{
-  position:relative;z-index:2;
+  position:relative;z-index:3;
   max-width:1280px;margin:0 auto;width:100%;
   display:grid;
   grid-template-columns:1.05fr .8fr .55fr;
-  gap:36px;align-items:center;
+  gap:38px;align-items:center;
 }
-@media(max-width:1080px){.hero-inner{grid-template-columns:1fr .9fr;}.bc-panel{grid-column:1/-1}}
+@media(max-width:1080px){.hero-inner{grid-template-columns:1fr .9fr}.bc-panel{grid-column:1/-1}}
 @media(max-width:760px){.hero-inner{grid-template-columns:1fr}}
+
+/* load-in animation */
+@keyframes rise{from{opacity:0;transform:translateY(40px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.hero .a1{animation:rise .9s var(--ease) .1s both}
+.hero .a2{animation:rise .9s var(--ease) .25s both}
+.hero .a3{animation:rise .9s var(--ease) .4s both}
+.hero .a4{animation:rise .9s var(--ease) .55s both}
+.hero .a5{animation:rise .9s var(--ease) .7s both}
+.hero .a6{animation:rise 1.1s var(--ease) .45s both}
+.hero .a7{animation:rise 1.1s var(--ease) .65s both}
+
 .hero-tag{
   font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:#c9c9c9;
-  margin-bottom:16px;display:flex;align-items:center;gap:12px;
+  margin-bottom:18px;display:flex;align-items:center;gap:12px;
 }
 .hero-tag::before{content:'';width:36px;height:2px;background:var(--red)}
 .hero-dna{
@@ -66,7 +60,7 @@ body{background:#0c0b0b}
   background-blend-mode:multiply;
   -webkit-background-clip:text;background-clip:text;
   color:transparent;
-  filter:drop-shadow(0 4px 18px rgba(0,0,0,.6));
+  filter:drop-shadow(0 6px 22px rgba(0,0,0,.65));
 }
 .hero-name-en{
   font-family:var(--display);
@@ -91,26 +85,7 @@ body{background:#0c0b0b}
   letter-spacing:.12em;color:#cfcfcf;
 }
 .hero-copy .r{color:var(--red);font-weight:600}
-.hero-ctas{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
-.btn-solid{
-  display:inline-flex;align-items:center;gap:12px;
-  background:var(--red);color:var(--pure);
-  font-family:var(--mono);font-size:12px;letter-spacing:.18em;font-weight:600;
-  padding:16px 28px;border:1px solid var(--red);
-  transition:background .3s,transform .2s;
-}
-.btn-solid svg{width:15px;height:15px;fill:currentColor;transition:transform .3s}
-.btn-solid:hover{background:var(--red-dark)}
-.btn-solid:hover svg{transform:translateX(4px)}
-.btn-ghost{
-  display:inline-flex;align-items:center;gap:12px;
-  background:rgba(10,10,10,.5);color:var(--pure);
-  font-family:var(--mono);font-size:12px;letter-spacing:.18em;
-  padding:16px 28px;border:1px solid #4a4a4a;
-  transition:border-color .3s;
-}
-.btn-ghost svg{width:14px;height:14px;fill:currentColor}
-.btn-ghost:hover{border-color:var(--pure)}
+.hero-ctas{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
 .walkout{
   margin-top:28px;
   display:inline-flex;align-items:center;gap:14px;
@@ -128,7 +103,7 @@ body{background:#0c0b0b}
 .eq i:nth-child(4){animation-delay:.1s}
 @keyframes eq{0%,100%{height:4px}50%{height:15px}}
 
-/* hero photo — no crop, (c) watermark preserved */
+/* hero photo — never cropped */
 .hero-photo{position:relative;max-width:420px;justify-self:center}
 .hero-photo img{
   width:100%;height:auto;display:block;
@@ -136,15 +111,16 @@ body{background:#0c0b0b}
 }
 .hero-photo::before{
   content:'';position:absolute;inset:-1px;
-  box-shadow:inset 0 0 60px 20px rgba(12,11,11,.9);
+  box-shadow:inset 0 0 70px 26px rgba(11,10,10,.92);
   pointer-events:none;
 }
 /* BLACK COMBAT side panel */
 .bc-panel{
-  border:1px solid #3a3a3a;
-  background:rgba(14,13,13,.82);
+  border:1px solid var(--line2);
+  background:rgba(15,13,13,.85);
   padding:34px 28px;
   position:relative;
+  backdrop-filter:blur(4px);
 }
 .bc-panel::before{
   content:'';position:absolute;top:-1px;left:-1px;width:46px;height:46px;
@@ -163,25 +139,47 @@ body{background:#0c0b0b}
   font-size:13.5px;font-weight:700;line-height:2.3;letter-spacing:.1em;color:#e8e8e6;
 }
 .bc-panel .bp-copy .r{color:var(--red)}
+.scroll-cue{
+  position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+  z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.34em;color:#6e6e6e;
+}
+.scroll-cue .bar{
+  width:1px;height:42px;background:linear-gradient(var(--red),transparent);
+  animation:drop 1.8s ease-in-out infinite;transform-origin:top;
+}
+@keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* ================= ICON STRIP ================= */
-.icon-strip{
+/* ================= TICKER ================= */
+.ticker{
   border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);
-  background:#0e0d0d;
-  position:relative;
+  background:#0d0c0c;
+  overflow:hidden;white-space:nowrap;
+  padding:16px 0;position:relative;
 }
-.is-grid{
-  max-width:1280px;margin:0 auto;
-  display:grid;grid-template-columns:repeat(5,1fr);
+.ticker-track{display:inline-block;animation:scroll 30s linear infinite}
+.ticker-track span{
+  font-family:var(--display);font-size:19px;letter-spacing:.14em;
+  color:transparent;
+  -webkit-text-stroke:1px #454343;
+  margin-right:60px;
 }
+.ticker-track span.red{-webkit-text-stroke:1px var(--red)}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ================= ICON STRIP ================= */
+.icon-strip{background:#0e0d0d;border-bottom:1px solid var(--line)}
+.is-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
 @media(max-width:1000px){.is-grid{grid-template-columns:repeat(2,1fr)}.is-item:last-child{grid-column:1/-1}}
 @media(max-width:560px){.is-grid{grid-template-columns:1fr}}
 .is-item{
   display:flex;align-items:center;gap:14px;
-  padding:22px 22px;
+  padding:24px 22px;
   border-right:1px solid var(--line);
+  transition:background .3s;
 }
+.is-item:hover{background:#131111}
 .is-item:last-child{border-right:none}
 @media(max-width:1000px){.is-item{border-bottom:1px solid var(--line)}}
 .is-item svg{width:24px;height:24px;fill:var(--red);flex-shrink:0}
@@ -189,37 +187,19 @@ body{background:#0c0b0b}
 .is-item .i-value{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--pure);margin-top:4px}
 .is-item .i-value .r{color:var(--red)}
 
-/* ================= STORY + WALKOUT ROW ================= */
-.dark-sec{background:#0c0b0b;position:relative;padding:90px 20px}
-.dark-sec .wrap{max-width:1280px}
+/* ================= STORY + WALKOUT ================= */
 .story-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
 @media(max-width:900px){.story-grid{grid-template-columns:1fr}}
-.panel{
-  border:1px solid #2c2b2b;background:#121111;
-  padding:44px 38px;position:relative;overflow:hidden;
-}
-.panel .p-label{
-  font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--red);
-  margin-bottom:18px;
-}
 .story-title{
   font-family:var(--display);
   font-size:clamp(34px,5.5vw,58px);
   line-height:1.05;letter-spacing:.02em;color:var(--pure);
-  margin-bottom:24px;
+  margin-bottom:26px;
 }
 .story-title .r{color:var(--red)}
-.story-copy{font-size:14px;line-height:2.2;color:#b9b9b7;max-width:560px}
+.story-copy{font-size:14px;line-height:2.25;color:var(--dim);max-width:580px}
 .story-copy strong{color:var(--red)}
-.story-photo{margin-top:30px}
-.story-photo img{width:100%;height:auto;display:block;border:1px solid #2c2b2b}
-.fp-cap{
-  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#6c6c6c;
-  padding-top:10px;
-}
-.fp-cap .red{color:var(--red)}
-/* walkout energy panel */
+.story-photo{margin-top:32px}
 .wk-panel{
   background:linear-gradient(150deg,#1a0403 0%,#3d0806 45%,#8f0c06 130%);
   border:1px solid #4a0f0a;
@@ -231,116 +211,95 @@ body{background:#0c0b0b}
   font-size:clamp(28px,4vw,44px);
   line-height:1.05;letter-spacing:.03em;color:var(--pure);
 }
-.wk-title .damn{color:#ff2b1f}
-.wk-player{display:flex;align-items:center;gap:18px;margin:28px 0}
+.wk-title .damn{color:var(--red-hot)}
+.wk-player{display:flex;align-items:center;gap:18px;margin:30px 0}
 .wk-play{
   width:56px;height:56px;border-radius:50%;
   background:var(--red);display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;box-shadow:0 0 30px rgba(225,6,0,.5);
+  flex-shrink:0;box-shadow:0 0 34px rgba(225,6,0,.55);
+  animation:pulse 2.4s ease-in-out infinite;
 }
+@keyframes pulse{0%,100%{box-shadow:0 0 22px rgba(225,6,0,.4)}50%{box-shadow:0 0 44px rgba(225,6,0,.75)}}
 .wk-play svg{width:20px;height:20px;fill:#fff;margin-left:3px}
 .wk-wave{display:flex;align-items:center;gap:3px;height:34px;flex:1;overflow:hidden}
 .wk-wave i{width:3px;background:rgba(255,255,255,.75);animation:wave 1.2s ease-in-out infinite}
 @keyframes wave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
-.wk-copy{font-family:var(--mono);font-size:12px;letter-spacing:.1em;line-height:2;color:#ffd9d6}
+.wk-copy{font-family:var(--mono);font-size:12px;letter-spacing:.1em;line-height:2.1;color:#ffd9d6}
 
 /* ================= CAREER CARDS ================= */
 .career-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
 @media(max-width:1000px){.career-cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.career-cards{grid-template-columns:1fr}}
 .cc{
-  border:1px solid #2c2b2b;background:#121111;
-  padding:30px 22px;display:block;position:relative;
-  transition:border-color .3s,background .3s;
+  border:1px solid var(--line);background:var(--panel);
+  padding:32px 22px;display:block;position:relative;overflow:hidden;
+  transition:border-color .3s,background .3s,transform .3s;
 }
 .cc::after{
   content:'';position:absolute;left:0;bottom:0;right:0;height:2px;
-  background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s;
+  background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease);
 }
-.cc:hover{border-color:#4a4a4a;background:#171514}
+.cc:hover{border-color:var(--line2);background:#181514;transform:translateY(-4px)}
 .cc:hover::after{transform:none}
 .cc svg{width:26px;height:26px;fill:var(--red);margin-bottom:18px}
 .cc .cc-title{font-family:var(--display);font-size:17px;letter-spacing:.05em;color:var(--pure);margin-bottom:8px}
 .cc .cc-desc{font-family:var(--mono);font-size:10px;letter-spacing:.08em;line-height:1.8;color:#8d8d8d}
 
-/* ================= BLACK COMBAT SECTION (dark) ================= */
+/* ================= BLACK COMBAT ================= */
 .bc-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 @media(max-width:800px){.bc-grid{grid-template-columns:1fr}}
 .bc-statement{font-size:clamp(20px,3.4vw,30px);font-weight:900;line-height:1.7;letter-spacing:.04em;color:var(--pure)}
-.bc-statement em{font-style:normal;background:var(--pure);color:var(--black);padding:0 10px}
-.bc-copy{font-size:14.5px;line-height:2.1;color:#aaa;margin-top:26px}
-.corner-duel{display:grid;grid-template-columns:1fr 1fr;border:1px solid #3a3a3a}
-.corner{padding:42px 24px;text-align:center}
+.bc-statement em{font-style:normal;background:var(--pure);color:#0a0a0a;padding:0 10px}
+.bc-copy{font-size:14.5px;line-height:2.15;color:#a8a8a6;margin-top:26px}
+.corner-duel{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2)}
+.corner{padding:44px 24px;text-align:center;transition:transform .35s var(--ease)}
+.corner:hover{transform:scale(1.03)}
 .corner .c-label{font-family:var(--mono);font-size:10px;letter-spacing:.3em;margin-bottom:14px}
 .corner .c-word{font-family:var(--display);font-size:clamp(28px,4.5vw,44px);letter-spacing:.04em;line-height:1}
-.corner.w{background:var(--pure);color:var(--ink)}
+.corner.w{background:var(--pure);color:#0a0a0a}
 .corner.b{background:#0a0a0a;color:var(--pure)}
 .corner.b .c-word{color:var(--red)}
 
-/* ================= UP NEXT + CTA ROW ================= */
+/* ================= UP NEXT + CTA ================= */
 .next-row{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
 @media(max-width:860px){.next-row{grid-template-columns:1fr}}
-.next-panel{border:1px solid #2c2b2b;background:#121111;padding:44px 38px}
-.next-panel .p-label{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--red);margin-bottom:18px}
 .next-date{font-family:var(--display);font-size:clamp(36px,5vw,54px);letter-spacing:.03em;color:var(--pure);line-height:1}
-.next-info{font-family:var(--mono);font-size:12px;letter-spacing:.15em;color:#b5b5b3;margin-top:16px;line-height:2}
+.next-info{font-family:var(--mono);font-size:12px;letter-spacing:.15em;color:#b5b5b3;margin-top:18px;line-height:2.1}
 .next-info .r{color:var(--red)}
 .cta-banner{
   position:relative;overflow:hidden;
   background:linear-gradient(120deg,#8f0c06 0%,#c01008 55%,#e11a00 130%);
   border:1px solid #a01008;
-  padding:44px 38px;
+  padding:46px 40px;
   display:flex;align-items:center;justify-content:space-between;gap:26px;
 }
+@media(max-width:600px){.cta-banner{padding:36px 26px}}
 .cta-banner .vert{
   font-family:var(--body);font-weight:900;
   writing-mode:vertical-rl;
   font-size:clamp(30px,4.5vw,52px);letter-spacing:.18em;
-  color:rgba(255,255,255,.28);
+  color:rgba(255,255,255,.26);
   user-select:none;flex-shrink:0;
 }
 .cta-banner .cb-label{font-family:var(--mono);font-size:10px;letter-spacing:.25em;color:#ffd0cc;margin-bottom:12px}
 .cta-banner .cb-title{font-family:var(--display);font-size:clamp(26px,4vw,42px);letter-spacing:.04em;color:var(--pure);line-height:1.1;margin-bottom:10px}
 .cta-banner .cb-sub{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:#ffb9b4;margin-bottom:26px}
-.btn-black{
-  display:inline-flex;align-items:center;gap:12px;
-  background:#0c0b0b;color:var(--pure);
-  font-family:var(--mono);font-size:12px;letter-spacing:.18em;
-  padding:15px 28px;border:1px solid #0c0b0b;
-  transition:background .3s;
-}
-.btn-black svg{width:14px;height:14px;fill:currentColor;transition:transform .3s}
-.btn-black:hover{background:#000}
-.btn-black:hover svg{transform:translateX(4px)}
 
-/* ================= FOLLOW (dark) ================= */
+/* ================= FOLLOW ================= */
 .sns-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:700px){.sns-grid{grid-template-columns:1fr}}
 .sns-card{
-  border:1px solid #2c2b2b;background:#121111;
+  border:1px solid var(--line);background:var(--panel);
   padding:32px 26px;
   display:flex;align-items:center;gap:18px;
-  transition:background .3s,border-color .3s;
+  transition:background .3s,border-color .3s,transform .3s;
   color:var(--pure);
 }
+.sns-card:hover{background:var(--red);border-color:var(--red);transform:translateY(-4px)}
 .sns-card svg{width:26px;height:26px;fill:currentColor;flex-shrink:0}
 .sns-card .s-name{font-family:var(--display);font-size:20px;letter-spacing:.05em}
-.sns-card .s-id{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#8d8d8d;margin-top:4px}
-.sns-card:hover{background:var(--red);border-color:var(--red)}
+.sns-card .s-id{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#8d8d8d;margin-top:4px;transition:color .3s}
 .sns-card:hover .s-id{color:rgba(255,255,255,.8)}
-
-/* ================= FOOTER ================= */
-footer{border-top:1px solid var(--line);background:#0a0909;padding:0;text-align:left}
-.f-bar{
-  max-width:1280px;margin:0 auto;
-  display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
-  padding:26px 20px;
-}
-.f-name{font-family:var(--display);font-size:16px;letter-spacing:.08em;color:var(--pure)}
-.f-name .jp{font-family:var(--body);font-weight:900;font-size:13px;margin-left:10px;letter-spacing:.15em}
-.f-mid{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#777}
-.f-mid .r{color:var(--red)}
-.f-copy{font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:#666}
 </style>
 </head>
 <body>
@@ -369,12 +328,12 @@ footer{border-top:1px solid var(--line);background:#0a0909;padding:0;text-align:
   <canvas id="helix" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <div>
-      <p class="hero-tag">BLACK COMBAT FIGHTER — FEATHERWEIGHT</p>
-      <h1 class="hero-dna">DNA</h1>
-      <p class="hero-name-en">YOSHIKI NAKAHARA<span class="jp">中原由貴</span></p>
-      <p class="hero-tagline">闘う遺伝子</p>
-      <p class="hero-copy">闘う理由は、血の中<span class="r">（DNA）</span>にある。</p>
-      <div class="hero-ctas">
+      <p class="hero-tag a1">BLACK COMBAT FIGHTER — FEATHERWEIGHT</p>
+      <h1 class="hero-dna a2">DNA</h1>
+      <p class="hero-name-en a3">YOSHIKI NAKAHARA<span class="jp">中原由貴</span></p>
+      <p class="hero-tagline a3">闘う遺伝子</p>
+      <p class="hero-copy a4">闘う理由は、血の中<span class="r">（DNA）</span>にある。</p>
+      <div class="hero-ctas a5">
         <a class="btn-solid" href="profile.html">VIEW PROFILE
           <svg viewBox="0 0 24 24"><path d="M4 11h12.17l-5.59-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4z"/></svg>
         </a>
@@ -382,7 +341,7 @@ footer{border-top:1px solid var(--line);background:#0a0909;padding:0;text-align:
           <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
         </a>
       </div>
-      <div class="walkout">
+      <div class="walkout a5">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
         <div>
           <p class="w-label">WALKOUT SONG</p>
@@ -390,16 +349,24 @@ footer{border-top:1px solid var(--line);background:#0a0909;padding:0;text-align:
         </div>
       </div>
     </div>
-    <div class="hero-photo reveal in">
-      <img src="images/hero-portrait.jpg" alt="中原由貴 — DNA" fetchpriority="high">
+    <div class="hero-photo a6">
+      <img src="hero-portrait.jpg" alt="中原由貴 — DNA" fetchpriority="high">
     </div>
-    <aside class="bc-panel reveal in">
+    <aside class="bc-panel a7">
       <p class="bp-title">BLACK COMBAT</p>
       <p class="bp-sub">CONTRACTED FIGHTER</p>
       <p class="bp-copy">エルボー。<br>スタンピング。<br>サッカーキック。<br>最も苛烈な舞台で、<br><span class="r">"DNA"</span>が目覚める。</p>
     </aside>
   </div>
+  <div class="scroll-cue"><span>SCROLL</span><span class="bar"></span></div>
 </header>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>YOSHIKI "DNA" NAKAHARA</span><span class="red">BLACK COMBAT</span><span>MACH DOJO</span><span>EX-GLADIATOR CHAMPION</span><span class="red">KENDRICK LAMAR — DNA.</span><span>FEATHERWEIGHT</span><span>YOSHIKI "DNA" NAKAHARA</span><span class="red">BLACK COMBAT</span><span>MACH DOJO</span><span>EX-GLADIATOR CHAMPION</span><span class="red">KENDRICK LAMAR — DNA.</span><span>FEATHERWEIGHT</span>
+  </div>
+</div>
 
 <!-- ============ ICON STRIP ============ -->
 <div class="icon-strip noise">
@@ -414,7 +381,7 @@ footer{border-top:1px solid var(--line);background:#0a0909;padding:0;text-align:
     </div>
     <div class="is-item">
       <svg viewBox="0 0 24 24"><path d="M7 2c0 3.5 2 5.5 5 7.5S17 13 17 17v5h-2v-5c0-3.5-2-5.5-5-7.5S5 6 5 2h2zm10 0h2c0 3.5-2 5.5-5 7.5l-.83.56-1.44-1.4C14.9 7.2 17 5.3 17 2zM5 22c0-3.3 2.1-5.2 5.27-6.66l1.44 1.4L11 17c-3 2-4 3-4 5H5z"/></svg>
-      <div><p class="i-label">NICKNAME</p><p class="i-value r" style="color:var(--red)">DNA</p></div>
+      <div><p class="i-label">NICKNAME</p><p class="i-value" style="color:var(--red)">DNA</p></div>
     </div>
     <div class="is-item">
       <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
@@ -428,19 +395,19 @@ footer{border-top:1px solid var(--line);background:#0a0909;padding:0;text-align:
 </div>
 
 <!-- ============ STORY + WALKOUT ENERGY ============ -->
-<section class="dark-sec noise">
+<section class="sec noise">
   <div class="wrap">
     <div class="story-grid">
-      <div class="panel reveal">
+      <div class="panel corner-mark reveal">
         <p class="p-label">STORY / ABOUT</p>
         <p class="story-title">闘う理由は、<br>血の中<span class="r">（DNA）</span>にある。</p>
         <p class="story-copy">広島県尾道市の柔道少年は、大怪我を乗り越え、寮生活と建設業のバイトで身体ひとつを鍛え上げ、日本と世界のトップ舞台を渡り歩いてきた。GLADIATOR王座、PANCRASE 1位、ONE Championship、そしてRIZIN。2026年、その闘いの遺伝子は韓国最大級の団体 <strong>BLACK COMBAT</strong> へ受け継がれる。</p>
-        <div class="story-photo">
-          <img src="images/fight-01.jpg" alt="中原由貴 試合写真" loading="lazy">
+        <div class="story-photo photo">
+          <img src="fight-01.jpg" alt="中原由貴 試合写真" loading="lazy">
           <p class="fp-cap"><span>RIZIN — SAITAMA SUPER ARENA</span><span class="red">PHOTO: RIZIN FF / SACHIKO HOTAKA</span></p>
         </div>
       </div>
-      <div class="panel wk-panel reveal">
+      <div class="panel wk-panel reveal" data-d="1">
         <p class="p-label">WALKOUT ENERGY: DNA</p>
         <p class="wk-title">SOUND OF<br>THE <span class="damn">FIGHT</span></p>
         <div class="wk-player" aria-hidden="true">
@@ -453,29 +420,28 @@ footer{border-top:1px solid var(--line);background:#0a0909;padding:0;text-align:
       </div>
     </div>
 
-    <!-- CAREER quick links -->
-    <div class="career-cards reveal">
-      <a class="cc" href="profile.html">
+    <div class="career-cards">
+      <a class="cc reveal" href="profile.html">
         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
         <p class="cc-title">FIGHTER PROFILE</p>
         <p class="cc-desc">プロフィール・ステータス・原点</p>
       </a>
-      <a class="cc" href="profile.html#career">
+      <a class="cc reveal" data-d="1" href="profile.html#career">
         <svg viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5a2 2 0 0 0-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7a2 2 0 0 0-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
         <p class="cc-title">CAREER</p>
         <p class="cc-desc">GRACHANからBLACK COMBATまでの軌跡</p>
       </a>
-      <a class="cc" href="profile.html#titles">
+      <a class="cc reveal" data-d="2" href="profile.html#titles">
         <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
         <p class="cc-title">TITLES</p>
         <p class="cc-desc">GLADIATOR王座・PANCRASE 1位ほか</p>
       </a>
-      <a class="cc" href="sponsors.html">
+      <a class="cc reveal" data-d="3" href="sponsors.html">
         <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/></svg>
         <p class="cc-title">SPONSORS</p>
         <p class="cc-desc">DNAを支えるパートナー・募集中</p>
       </a>
-      <a class="cc" href="https://www.youtube.com/@YOSHIKI-NAKAHARA" target="_blank" rel="noopener">
+      <a class="cc reveal" data-d="4" href="https://www.youtube.com/@YOSHIKI-NAKAHARA" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M10 8.64 15.27 12 10 15.36V8.64M8 5v14l11-7L8 5z"/></svg>
         <p class="cc-title">MEDIA</p>
         <p class="cc-desc">YouTube — 動画・インタビュー</p>
@@ -485,18 +451,19 @@ footer{border-top:1px solid var(--line);background:#0a0909;padding:0;text-align:
 </section>
 
 <!-- ============ BLACK COMBAT ============ -->
-<section class="dark-sec noise" id="blackcombat" style="padding-top:0">
+<section class="sec alt noise" id="blackcombat">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="sec-title" style="color:var(--pure)">BLACK <span class="r">COMBAT</span></h2>
-      <span class="sec-label">新章 — 韓国へ</span>
+      <span class="ghost" aria-hidden="true">BLACK COMBAT</span>
+      <p class="label">新章 — 韓国へ</p>
+      <h2 class="title">BLACK <span class="r">COMBAT</span></h2>
     </div>
     <div class="bc-grid">
       <div class="reveal">
         <p class="bc-statement">白か、黒か。<br>勝者だけが<em>ブラックコーナー</em>に立つ。</p>
         <p class="bc-copy">BLACK COMBATは、エルボー、スタンピング、サッカーキックを解禁した韓国最大級のMMA団体。無彩色の世界観の中、ブラックコーナーは強者の証。日本の叩き上げファイター"DNA"中原由貴が、この最も苛烈な舞台に挑む。</p>
       </div>
-      <div class="corner-duel reveal" aria-hidden="true">
+      <div class="corner-duel reveal" data-d="1" aria-hidden="true">
         <div class="corner w">
           <p class="c-label">WHITE CORNER</p>
           <p class="c-word">CHALLENGE</p>
@@ -511,15 +478,15 @@ footer{border-top:1px solid var(--line);background:#0a0909;padding:0;text-align:
 </section>
 
 <!-- ============ UP NEXT + CONTACT ============ -->
-<section class="dark-sec noise" style="padding-top:0">
+<section class="sec noise">
   <div class="wrap">
     <div class="next-row">
-      <div class="next-panel reveal">
+      <div class="panel corner-mark reveal">
         <p class="p-label">UP NEXT</p>
         <p class="next-date">COMING SOON</p>
         <p class="next-info"><span class="r">BLACK COMBAT</span><br>次戦情報は SNS で発表<br>STAY TUNED</p>
       </div>
-      <div class="cta-banner reveal">
+      <div class="cta-banner reveal" data-d="1">
         <div>
           <p class="cb-label">BUILT ON DISCIPLINE. DRIVEN BY INSTINCT.</p>
           <p class="cb-title">LET'S WORK TOGETHER</p>
@@ -535,22 +502,23 @@ footer{border-top:1px solid var(--line);background:#0a0909;padding:0;text-align:
 </section>
 
 <!-- ============ FOLLOW ============ -->
-<section class="dark-sec noise" id="follow" style="padding-top:0">
+<section class="sec alt noise" id="follow" style="padding-top:90px">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="sec-title" style="color:var(--pure)">FOLLOW</h2>
-      <span class="sec-label">SNS・応援はこちら</span>
+      <span class="ghost" aria-hidden="true">FOLLOW</span>
+      <p class="label">SNS・応援はこちら</p>
+      <h2 class="title">FOLLOW</h2>
     </div>
-    <div class="sns-grid reveal">
-      <a class="sns-card" href="https://x.com/yoshikinakahara" target="_blank" rel="noopener">
+    <div class="sns-grid">
+      <a class="sns-card reveal" href="https://x.com/yoshikinakahara" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         <div><p class="s-name">X</p><p class="s-id">@yoshikinakahara</p></div>
       </a>
-      <a class="sns-card" href="https://www.instagram.com/yoshiki_nakahara/" target="_blank" rel="noopener">
+      <a class="sns-card reveal" data-d="1" href="https://www.instagram.com/yoshiki_nakahara/" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
         <div><p class="s-name">INSTAGRAM</p><p class="s-id">@yoshiki_nakahara</p></div>
       </a>
-      <a class="sns-card" href="https://www.youtube.com/@YOSHIKI-NAKAHARA" target="_blank" rel="noopener">
+      <a class="sns-card reveal" data-d="2" href="https://www.youtube.com/@YOSHIKI-NAKAHARA" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
         <div><p class="s-name">YOUTUBE</p><p class="s-id">中原由貴 YOSHIKI NAKAHARA</p></div>
       </a>
@@ -560,6 +528,7 @@ footer{border-top:1px solid var(--line);background:#0a0909;padding:0;text-align:
 
 <!-- ============ FOOTER ============ -->
 <footer>
+  <div class="f-giant" aria-hidden="true"><span>DNA.</span></div>
   <div class="f-bar">
     <p class="f-name">YOSHIKI NAKAHARA<span class="jp">中原由貴</span></p>
     <p class="f-mid">BLACK COMBAT <span class="r">CONTRACTED FIGHTER</span> — 闘う理由は、血の中にある。</p>
@@ -567,7 +536,7 @@ footer{border-top:1px solid var(--line);background:#0a0909;padding:0;text-align:
   </div>
 </footer>
 
-<script src="js/main.js"></script>
+<script src="main.js"></script>
 <script>
 /* ===== DNA double helix — canvas ===== */
 (function(){

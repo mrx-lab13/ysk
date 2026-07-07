@@ -8,28 +8,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="style.css">
 <style>
-/* ===== LEAD (moved from top page) ===== */
+/* lead */
 .lead-copy{
-  font-size:clamp(15px,2vw,17px);
-  line-height:2.3;
-  color:#333;
-  max-width:820px;
+  font-size:clamp(15px,2vw,17.5px);
+  line-height:2.35;
+  color:var(--dim);
+  max-width:840px;
 }
 .lead-copy strong{color:var(--red)}
 
-/* ===== PROFILE ===== */
-.profile-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start;margin-top:64px}
+/* profile grid */
+.profile-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start;margin-top:70px}
 @media(max-width:800px){.profile-grid{grid-template-columns:1fr}}
 .photo-frame{position:relative}
-.photo-frame img{
-  width:100%;height:auto;display:block;   /* no crop */
-  border:1px solid var(--line-w);
-}
+.photo-frame img{width:100%;height:auto;display:block;border:1px solid var(--line2)}  /* no crop */
 .photo-frame::before{
   content:'';position:absolute;inset:-14px 14px 14px -14px;
-  border:1px solid var(--line-w);
+  border:1px solid var(--line);
   pointer-events:none;
 }
 .photo-frame::after{
@@ -39,70 +36,64 @@
   border-left:3px solid var(--red);
   pointer-events:none;
 }
-.bio p{font-size:15px;line-height:2.15;color:#333;margin-bottom:22px}
+.bio p{font-size:15px;line-height:2.2;color:var(--dim);margin-bottom:24px}
 .bio strong{color:var(--red)}
-.stat-table{width:100%;border-collapse:collapse;margin-top:8px}
-.stat-table th,.stat-table td{
-  text-align:left;padding:13px 4px;
-  border-bottom:1px solid var(--line-w);
-  font-size:13.5px;
-}
-.stat-table th{
-  font-family:var(--mono);font-weight:500;letter-spacing:.15em;
-  color:#999;width:38%;font-size:11px;
-}
-.stat-table td{font-weight:500;color:var(--ink)}
-.stat-table td .tag{
-  display:inline-block;background:var(--red);color:var(--pure);
-  font-family:var(--mono);font-size:10px;letter-spacing:.1em;
-  padding:2px 8px;margin-left:8px;vertical-align:middle;
-}
 
-/* ===== ROOTS ===== */
-.roots-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-w);border:1px solid var(--line-w)}
+/* roots */
+.roots-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:800px){.roots-grid{grid-template-columns:1fr}}
-.root-card{background:var(--white);padding:40px 28px}
+.root-card{
+  border:1px solid var(--line);background:var(--panel);
+  padding:40px 28px;
+  transition:border-color .3s,transform .3s;
+}
+.root-card:hover{border-color:var(--line2);transform:translateY(-4px)}
 .root-card .r-no{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--red);margin-bottom:16px}
-.root-card .r-title{font-family:var(--display);font-size:22px;letter-spacing:.04em;color:var(--ink);margin-bottom:12px}
-.root-card .r-text{font-size:13.5px;line-height:2;color:#555}
+.root-card .r-title{font-family:var(--display);font-size:22px;letter-spacing:.04em;color:var(--pure);margin-bottom:12px}
+.root-card .r-text{font-size:13.5px;line-height:2.05;color:#9d9d9b}
 
-/* ===== TIMELINE ===== */
-.timeline{position:relative;padding-left:32px}
+/* timeline */
+.timeline{position:relative;padding-left:34px}
 .timeline::before{
   content:'';position:absolute;left:6px;top:6px;bottom:6px;width:1px;
-  background:var(--line);
+  background:linear-gradient(var(--line2),var(--red));
 }
-.tl-item{position:relative;padding-bottom:52px}
+.tl-item{position:relative;padding-bottom:56px}
 .tl-item:last-child{padding-bottom:0}
 .tl-item::before{
-  content:'';position:absolute;left:-30px;top:7px;
-  width:9px;height:9px;background:var(--black);
+  content:'';position:absolute;left:-32px;top:7px;
+  width:9px;height:9px;background:var(--bg);
   border:1px solid var(--gray);
   transform:rotate(45deg);
+  transition:background .3s,border-color .3s;
 }
-.tl-item.now::before{background:var(--red);border-color:var(--red)}
+.tl-item:hover::before{background:var(--red);border-color:var(--red)}
+.tl-item.now::before{background:var(--red);border-color:var(--red);box-shadow:0 0 14px rgba(225,6,0,.7)}
 .tl-year{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--gray);margin-bottom:8px}
 .tl-item.now .tl-year{color:var(--red)}
-.tl-title{font-family:var(--display);font-size:clamp(22px,3.6vw,32px);letter-spacing:.03em;margin-bottom:10px}
+.tl-title{font-family:var(--display);font-size:clamp(22px,3.6vw,32px);letter-spacing:.03em;margin-bottom:10px;color:var(--white)}
 .tl-item.now .tl-title{color:var(--pure)}
-.tl-desc{font-size:14px;line-height:1.95;color:#aaa;max-width:640px}
-.tl-photo{margin-top:24px;max-width:640px}
-.tl-photo img{width:100%;height:auto;display:block;border:1px solid var(--line)}  /* no crop */
-.tl-photo .fp-cap{
-  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:#666;
-  padding-top:10px;
-}
-.tl-photo .fp-cap .red{color:var(--red)}
+.tl-desc{font-size:14px;line-height:2;color:#a3a3a1;max-width:640px}
+.tl-photo{margin-top:26px;max-width:640px}
 
-/* ===== TITLES (moved here) ===== */
-.titles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-w);border:1px solid var(--line-w)}
+/* titles */
+.titles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:800px){.titles{grid-template-columns:1fr}}
-.title-card{background:var(--white);padding:44px 28px;transition:background .3s}
-.title-card:hover{background:#ecece9}
+.title-card{
+  border:1px solid var(--line);background:var(--panel);
+  padding:44px 28px;
+  transition:border-color .3s,transform .3s;
+  position:relative;overflow:hidden;
+}
+.title-card::after{
+  content:'';position:absolute;left:0;bottom:0;right:0;height:2px;
+  background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease);
+}
+.title-card:hover{border-color:var(--line2);transform:translateY(-4px)}
+.title-card:hover::after{transform:none}
 .title-card .t-org{font-family:var(--mono);font-size:11px;letter-spacing:.25em;color:var(--red);margin-bottom:16px}
-.title-card .t-name{font-family:var(--display);font-size:clamp(24px,3vw,32px);letter-spacing:.03em;line-height:1.1;margin-bottom:14px;color:var(--ink)}
-.title-card .t-note{font-size:13px;line-height:1.9;color:#777}
+.title-card .t-name{font-family:var(--display);font-size:clamp(24px,3vw,32px);letter-spacing:.03em;line-height:1.1;margin-bottom:14px;color:var(--pure)}
+.title-card .t-note{font-size:13px;line-height:1.95;color:#9d9d9b}
 
 .back-cta{text-align:center}
 </style>
@@ -115,31 +106,37 @@
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links">
-    <li><a href="index.html">TOP</a></li>
+    <li><a href="index.html">HOME</a></li>
     <li><a href="profile.html" class="active">PROFILE</a></li>
+    <li><a href="profile.html#career">CAREER</a></li>
     <li><a href="sponsors.html">SPONSORS</a></li>
-    <li><a href="index.html#follow">FOLLOW</a></li>
+    <li><a href="sponsors.html#recruit">CONTACT</a></li>
+  </ul>
+  <ul class="nav-socials" aria-label="SNS">
+    <li><a href="https://www.instagram.com/yoshiki_nakahara/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></li>
+    <li><a href="https://x.com/yoshikinakahara" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></li>
+    <li><a href="https://www.youtube.com/@YOSHIKI-NAKAHARA" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
   </ul>
 </nav>
 
 <!-- ============ PAGE HERO ============ -->
-<header class="page-hero">
-  <span class="ghost" aria-hidden="true">DNA.</span>
+<header class="page-hero splatter noise">
+  <span class="ghost-bg" aria-hidden="true">DNA.</span>
   <div class="wrap">
     <p class="ph-label">FIGHTER PROFILE</p>
     <h1 class="ph-title">PROFILE</h1>
   </div>
 </header>
 
-<!-- ============ PROFILE (WHITE) ============ -->
-<section class="section white">
+<!-- ============ PROFILE ============ -->
+<section class="sec noise">
   <div class="wrap">
     <p class="lead-copy reveal">広島県尾道市の柔道少年は、大怪我を乗り越え、寮生活と建設業のバイトで身体ひとつを鍛え上げ、日本と世界のトップ舞台を渡り歩いてきた。GLADIATOR王座、PANCRASE 1位、ONE Championship、そしてRIZIN。2026年、その闘いの遺伝子は韓国最大級の団体 <strong>BLACK COMBAT</strong> へ受け継がれる。</p>
     <div class="profile-grid">
       <div class="photo-frame reveal">
-        <img src="images/profile-portrait.jpg" alt="中原由貴 ポートレート">
+        <img src="profile-portrait.jpg" alt="中原由貴 ポートレート">
       </div>
-      <div class="bio reveal">
+      <div class="bio reveal" data-d="1">
         <p>柔道をバックボーンに、高校1年で前十字靭帯完全断裂という大怪我を乗り越え総合格闘技の道へ。高校3年の夏に地元パラエストラ広島へ入門し、卒業後は上京して桜井"マッハ"速人主宰のマッハ道場に入門。アマチュア4戦4勝を経てプロの世界へ。</p>
         <p>入場曲ケンドリック・ラマー「DNA.」と共にケージへ向かう、リングネーム"DNA"。その名の通り、闘いは血の中にある。</p>
         <table class="stat-table">
@@ -156,25 +153,26 @@
   </div>
 </section>
 
-<!-- ============ ROOTS (WHITE cont.) ============ -->
-<section class="section white" style="padding-top:0">
+<!-- ============ ROOTS ============ -->
+<section class="sec alt noise">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="sec-title">ROOTS</h2>
-      <span class="sec-label">DNAの原点</span>
+      <span class="ghost" aria-hidden="true">ROOTS</span>
+      <p class="label">DNAの原点</p>
+      <h2 class="title">ROOTS</h2>
     </div>
-    <div class="roots-grid reveal">
-      <div class="root-card">
+    <div class="roots-grid">
+      <div class="root-card reveal">
         <p class="r-no">ONOMICHI</p>
         <p class="r-title">尾道の柔道少年</p>
         <p class="r-text">小学生で野球・バスケを経験し、中学前に柔道を開始。組みの強さの原点はここにある。</p>
       </div>
-      <div class="root-card">
+      <div class="root-card reveal" data-d="1">
         <p class="r-no">INJURY</p>
         <p class="r-title">前十字靭帯断裂からの再起</p>
         <p class="r-text">高校1年で前十字靭帯を完全断裂。選手生命を脅かす大怪我から立ち上がり、MMAの道を選んだ。</p>
       </div>
-      <div class="root-card">
+      <div class="root-card reveal" data-d="2">
         <p class="r-no">MACH DOJO</p>
         <p class="r-title">寮とバイトの下積み時代</p>
         <p class="r-text">上京してマッハ道場の寮へ。建設業のアルバイトで生活費を稼ぎながら鍛錬を積んだ、正真正銘の叩き上げ。</p>
@@ -183,12 +181,13 @@
   </div>
 </section>
 
-<!-- ============ CAREER (BLACK) ============ -->
-<section class="section black" id="career">
+<!-- ============ CAREER ============ -->
+<section class="sec noise" id="career">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="sec-title">CAREER</h2>
-      <span class="sec-label">来歴 — 闘いの軌跡</span>
+      <span class="ghost" aria-hidden="true">CAREER</span>
+      <p class="label">来歴 — 闘いの軌跡</p>
+      <h2 class="title">CAREER</h2>
     </div>
     <div class="timeline">
       <div class="tl-item reveal">
@@ -215,12 +214,12 @@
         <p class="tl-year">2022 — RIZIN</p>
         <h3 class="tl-title">RIZIN FIGHTING FEDERATION</h3>
         <p class="tl-desc">日本最大のMMAイベントRIZINに参戦。さいたまスーパーアリーナ、マリンメッセ福岡など大舞台で激闘を重ねる。並行してグラップリング大会Progressでも王座戦線で活躍。</p>
-        <div class="tl-photo">
-          <img src="images/fight-02.jpg" alt="中原由貴 RIZINでの試合" loading="lazy">
+        <div class="tl-photo photo">
+          <img src="fight-02.jpg" alt="中原由貴 RIZINでの試合" loading="lazy">
           <p class="fp-cap"><span>RIZIN</span><span class="red">PHOTO: RIZIN FF / SACHIKO HOTAKA</span></p>
         </div>
-        <div class="tl-photo">
-          <img src="images/walkout.jpg" alt="中原由貴 入場シーン" loading="lazy">
+        <div class="tl-photo photo">
+          <img src="walkout.jpg" alt="中原由貴 入場シーン" loading="lazy">
           <p class="fp-cap"><span>WALKOUT</span><span class="red">PHOTO: RIZIN FF / SACHIKO HOTAKA</span></p>
         </div>
       </div>
@@ -233,25 +232,26 @@
   </div>
 </section>
 
-<!-- ============ TITLES (WHITE) ============ -->
-<section class="section white" id="titles">
+<!-- ============ TITLES ============ -->
+<section class="sec alt noise" id="titles">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="sec-title">TITLES</h2>
-      <span class="sec-label">獲得タイトル・実績</span>
+      <span class="ghost" aria-hidden="true">TITLES</span>
+      <p class="label">獲得タイトル・実績</p>
+      <h2 class="title">TITLES</h2>
     </div>
-    <div class="titles reveal">
-      <div class="title-card">
+    <div class="titles">
+      <div class="title-card reveal">
         <p class="t-org">GLADIATOR</p>
         <p class="t-name">FEATHERWEIGHT CHAMPION</p>
         <p class="t-note">元GLADIATORフェザー級王者</p>
       </div>
-      <div class="title-card">
+      <div class="title-card reveal" data-d="1">
         <p class="t-org">PANCRASE</p>
         <p class="t-name">RANKING No.1</p>
         <p class="t-note">元PANCRASEフェザー級ランキング1位（2019）</p>
       </div>
-      <div class="title-card">
+      <div class="title-card reveal" data-d="2">
         <p class="t-org">ONE / RIZIN / BLACK COMBAT</p>
         <p class="t-name">INTERNATIONAL FIGHTER</p>
         <p class="t-note">国内外トップ団体を渡り歩く国際派ファイター</p>
@@ -260,10 +260,10 @@
   </div>
 </section>
 
-<!-- ============ BACK CTA (WHITE) ============ -->
-<section class="section white back-cta" style="padding-top:0">
+<!-- ============ BACK CTA ============ -->
+<section class="sec noise back-cta" style="padding-top:0">
   <div class="wrap reveal">
-    <a class="btn" href="sponsors.html">SPONSORS — DNAを支えるパートナー
+    <a class="btn-solid" href="sponsors.html">SPONSORS — DNAを支えるパートナー
       <svg viewBox="0 0 24 24"><path d="M4 11h12.17l-5.59-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4z"/></svg>
     </a>
   </div>
@@ -271,15 +271,14 @@
 
 <!-- ============ FOOTER ============ -->
 <footer>
-  <p class="f-dna" aria-hidden="true">DNA.</p>
-  <div class="f-links">
-    <a href="index.html">TOP</a>
-    <a href="profile.html">PROFILE</a>
-    <a href="sponsors.html">SPONSORS</a>
+  <div class="f-giant" aria-hidden="true"><span>DNA.</span></div>
+  <div class="f-bar">
+    <p class="f-name">YOSHIKI NAKAHARA<span class="jp">中原由貴</span></p>
+    <p class="f-mid">BLACK COMBAT <span class="r">CONTRACTED FIGHTER</span> — 闘う理由は、血の中にある。</p>
+    <p class="f-copy">&copy; YOSHIKI NAKAHARA. ALL RIGHTS RESERVED.</p>
   </div>
-  <p class="f-note">&copy; YOSHIKI NAKAHARA — ALL RIGHTS RESERVED</p>
 </footer>
 
-<script src="js/main.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
