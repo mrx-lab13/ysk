@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROFILE | 中原由貴 "DNA" — YOSHIKI NAKAHARA</title>
+<meta name="description" content="総合格闘家 中原由貴（DNA）のプロフィールと来歴。広島県尾道市出身、マッハ道場所属。GLADIATOR王座、PANCRASE 1位、ONE、RIZINを経てBLACK COMBATへ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ===== LEAD (moved from top page) ===== */
+.lead-copy{
+  font-size:clamp(15px,2vw,17px);
+  line-height:2.3;
+  color:#333;
+  max-width:820px;
+}
+.lead-copy strong{color:var(--red)}
+
+/* ===== PROFILE ===== */
+.profile-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start;margin-top:64px}
+@media(max-width:800px){.profile-grid{grid-template-columns:1fr}}
+.photo-frame{position:relative}
+.photo-frame img{
+  width:100%;height:auto;display:block;   /* no crop */
+  border:1px solid var(--line-w);
+}
+.photo-frame::before{
+  content:'';position:absolute;inset:-14px 14px 14px -14px;
+  border:1px solid var(--line-w);
+  pointer-events:none;
+}
+.photo-frame::after{
+  content:'';position:absolute;left:-14px;top:-14px;
+  width:52px;height:52px;
+  border-top:3px solid var(--red);
+  border-left:3px solid var(--red);
+  pointer-events:none;
+}
+.bio p{font-size:15px;line-height:2.15;color:#333;margin-bottom:22px}
+.bio strong{color:var(--red)}
+.stat-table{width:100%;border-collapse:collapse;margin-top:8px}
+.stat-table th,.stat-table td{
+  text-align:left;padding:13px 4px;
+  border-bottom:1px solid var(--line-w);
+  font-size:13.5px;
+}
+.stat-table th{
+  font-family:var(--mono);font-weight:500;letter-spacing:.15em;
+  color:#999;width:38%;font-size:11px;
+}
+.stat-table td{font-weight:500;color:var(--ink)}
+.stat-table td .tag{
+  display:inline-block;background:var(--red);color:var(--pure);
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  padding:2px 8px;margin-left:8px;vertical-align:middle;
+}
+
+/* ===== ROOTS ===== */
+.roots-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-w);border:1px solid var(--line-w)}
+@media(max-width:800px){.roots-grid{grid-template-columns:1fr}}
+.root-card{background:var(--white);padding:40px 28px}
+.root-card .r-no{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--red);margin-bottom:16px}
+.root-card .r-title{font-family:var(--display);font-size:22px;letter-spacing:.04em;color:var(--ink);margin-bottom:12px}
+.root-card .r-text{font-size:13.5px;line-height:2;color:#555}
+
+/* ===== TIMELINE ===== */
+.timeline{position:relative;padding-left:32px}
+.timeline::before{
+  content:'';position:absolute;left:6px;top:6px;bottom:6px;width:1px;
+  background:var(--line);
+}
+.tl-item{position:relative;padding-bottom:52px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:'';position:absolute;left:-30px;top:7px;
+  width:9px;height:9px;background:var(--black);
+  border:1px solid var(--gray);
+  transform:rotate(45deg);
+}
+.tl-item.now::before{background:var(--red);border-color:var(--red)}
+.tl-year{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--gray);margin-bottom:8px}
+.tl-item.now .tl-year{color:var(--red)}
+.tl-title{font-family:var(--display);font-size:clamp(22px,3.6vw,32px);letter-spacing:.03em;margin-bottom:10px}
+.tl-item.now .tl-title{color:var(--pure)}
+.tl-desc{font-size:14px;line-height:1.95;color:#aaa;max-width:640px}
+.tl-photo{margin-top:24px;max-width:640px}
+.tl-photo img{width:100%;height:auto;display:block;border:1px solid var(--line)}  /* no crop */
+.tl-photo .fp-cap{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:#666;
+  padding-top:10px;
+}
+.tl-photo .fp-cap .red{color:var(--red)}
+
+/* ===== TITLES (moved here) ===== */
+.titles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-w);border:1px solid var(--line-w)}
+@media(max-width:800px){.titles{grid-template-columns:1fr}}
+.title-card{background:var(--white);padding:44px 28px;transition:background .3s}
+.title-card:hover{background:#ecece9}
+.title-card .t-org{font-family:var(--mono);font-size:11px;letter-spacing:.25em;color:var(--red);margin-bottom:16px}
+.title-card .t-name{font-family:var(--display);font-size:clamp(24px,3vw,32px);letter-spacing:.03em;line-height:1.1;margin-bottom:14px;color:var(--ink)}
+.title-card .t-note{font-size:13px;line-height:1.9;color:#777}
+
+.back-cta{text-align:center}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="メインナビゲーション">
+  <a class="nav-logo" href="index.html">DNA<span class="dot">.</span></a>
+  <button class="nav-toggle" aria-label="メニュー" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="index.html">TOP</a></li>
+    <li><a href="profile.html" class="active">PROFILE</a></li>
+    <li><a href="sponsors.html">SPONSORS</a></li>
+    <li><a href="index.html#follow">FOLLOW</a></li>
+  </ul>
+</nav>
+
+<!-- ============ PAGE HERO ============ -->
+<header class="page-hero">
+  <span class="ghost" aria-hidden="true">DNA.</span>
+  <div class="wrap">
+    <p class="ph-label">FIGHTER PROFILE</p>
+    <h1 class="ph-title">PROFILE</h1>
+  </div>
+</header>
+
+<!-- ============ PROFILE (WHITE) ============ -->
+<section class="section white">
+  <div class="wrap">
+    <p class="lead-copy reveal">広島県尾道市の柔道少年は、大怪我を乗り越え、寮生活と建設業のバイトで身体ひとつを鍛え上げ、日本と世界のトップ舞台を渡り歩いてきた。GLADIATOR王座、PANCRASE 1位、ONE Championship、そしてRIZIN。2026年、その闘いの遺伝子は韓国最大級の団体 <strong>BLACK COMBAT</strong> へ受け継がれる。</p>
+    <div class="profile-grid">
+      <div class="photo-frame reveal">
+        <img src="images/profile-portrait.jpg" alt="中原由貴 ポートレート">
+      </div>
+      <div class="bio reveal">
+        <p>柔道をバックボーンに、高校1年で前十字靭帯完全断裂という大怪我を乗り越え総合格闘技の道へ。高校3年の夏に地元パラエストラ広島へ入門し、卒業後は上京して桜井"マッハ"速人主宰のマッハ道場に入門。アマチュア4戦4勝を経てプロの世界へ。</p>
+        <p>入場曲ケンドリック・ラマー「DNA.」と共にケージへ向かう、リングネーム"DNA"。その名の通り、闘いは血の中にある。</p>
+        <table class="stat-table">
+          <tr><th>NAME</th><td>中原 由貴（なかはら よしき）</td></tr>
+          <tr><th>NICKNAME</th><td>DNA<span class="tag">KENDRICK LAMAR — DNA.</span></td></tr>
+          <tr><th>BORN</th><td>1992年10月13日 / 広島県尾道市</td></tr>
+          <tr><th>TEAM</th><td>マッハ道場</td></tr>
+          <tr><th>CLASS</th><td>フェザー級</td></tr>
+          <tr><th>BASE</th><td>柔道 / MMA</td></tr>
+          <tr><th>PROMOTION</th><td>BLACK COMBAT（韓国）</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROOTS (WHITE cont.) ============ -->
+<section class="section white" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title">ROOTS</h2>
+      <span class="sec-label">DNAの原点</span>
+    </div>
+    <div class="roots-grid reveal">
+      <div class="root-card">
+        <p class="r-no">ONOMICHI</p>
+        <p class="r-title">尾道の柔道少年</p>
+        <p class="r-text">小学生で野球・バスケを経験し、中学前に柔道を開始。組みの強さの原点はここにある。</p>
+      </div>
+      <div class="root-card">
+        <p class="r-no">INJURY</p>
+        <p class="r-title">前十字靭帯断裂からの再起</p>
+        <p class="r-text">高校1年で前十字靭帯を完全断裂。選手生命を脅かす大怪我から立ち上がり、MMAの道を選んだ。</p>
+      </div>
+      <div class="root-card">
+        <p class="r-no">MACH DOJO</p>
+        <p class="r-title">寮とバイトの下積み時代</p>
+        <p class="r-text">上京してマッハ道場の寮へ。建設業のアルバイトで生活費を稼ぎながら鍛錬を積んだ、正真正銘の叩き上げ。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAREER (BLACK) ============ -->
+<section class="section black" id="career">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title">CAREER</h2>
+      <span class="sec-label">来歴 — 闘いの軌跡</span>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <p class="tl-year">2012</p>
+        <h3 class="tl-title">PRO DEBUT — GRACHAN</h3>
+        <p class="tl-desc">アマチュア4戦4勝を経て、GRACHAN 7でプロデビュー。マッハ道場の寮で鍛え上げた身体ひとつでプロの世界へ。</p>
+      </div>
+      <div class="tl-item reveal">
+        <p class="tl-year">GLADIATOR</p>
+        <h3 class="tl-title">FEATHERWEIGHT CHAMPION</h3>
+        <p class="tl-desc">GLADIATORフェザー級王座を戴冠。国内トップ戦線に名を刻む。</p>
+      </div>
+      <div class="tl-item reveal">
+        <p class="tl-year">2019</p>
+        <h3 class="tl-title">PANCRASE RANKING No.1</h3>
+        <p class="tl-desc">PANCRASEフェザー級ランキング1位を獲得。名門での実績を武器に世界へ。</p>
+      </div>
+      <div class="tl-item reveal">
+        <p class="tl-year">ONE CHAMPIONSHIP</p>
+        <h3 class="tl-title">WORLD STAGE</h3>
+        <p class="tl-desc">アジア最大級の団体ONE Championshipと契約。世界の強豪と拳を交える。</p>
+      </div>
+      <div class="tl-item reveal">
+        <p class="tl-year">2022 — RIZIN</p>
+        <h3 class="tl-title">RIZIN FIGHTING FEDERATION</h3>
+        <p class="tl-desc">日本最大のMMAイベントRIZINに参戦。さいたまスーパーアリーナ、マリンメッセ福岡など大舞台で激闘を重ねる。並行してグラップリング大会Progressでも王座戦線で活躍。</p>
+        <div class="tl-photo">
+          <img src="images/fight-02.jpg" alt="中原由貴 RIZINでの試合" loading="lazy">
+          <p class="fp-cap"><span>RIZIN</span><span class="red">PHOTO: RIZIN FF / SACHIKO HOTAKA</span></p>
+        </div>
+        <div class="tl-photo">
+          <img src="images/walkout.jpg" alt="中原由貴 入場シーン" loading="lazy">
+          <p class="fp-cap"><span>WALKOUT</span><span class="red">PHOTO: RIZIN FF / SACHIKO HOTAKA</span></p>
+        </div>
+      </div>
+      <div class="tl-item now reveal">
+        <p class="tl-year">2026 — NOW</p>
+        <h3 class="tl-title">BLACK COMBAT</h3>
+        <p class="tl-desc">韓国最大級のMMA団体BLACK COMBATと契約。ケンドリック・ラマー「DNA.」を背に、"DNA"として最も苛烈な舞台に立つ。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TITLES (WHITE) ============ -->
+<section class="section white" id="titles">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title">TITLES</h2>
+      <span class="sec-label">獲得タイトル・実績</span>
+    </div>
+    <div class="titles reveal">
+      <div class="title-card">
+        <p class="t-org">GLADIATOR</p>
+        <p class="t-name">FEATHERWEIGHT CHAMPION</p>
+        <p class="t-note">元GLADIATORフェザー級王者</p>
+      </div>
+      <div class="title-card">
+        <p class="t-org">PANCRASE</p>
+        <p class="t-name">RANKING No.1</p>
+        <p class="t-note">元PANCRASEフェザー級ランキング1位（2019）</p>
+      </div>
+      <div class="title-card">
+        <p class="t-org">ONE / RIZIN / BLACK COMBAT</p>
+        <p class="t-name">INTERNATIONAL FIGHTER</p>
+        <p class="t-note">国内外トップ団体を渡り歩く国際派ファイター</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BACK CTA (WHITE) ============ -->
+<section class="section white back-cta" style="padding-top:0">
+  <div class="wrap reveal">
+    <a class="btn" href="sponsors.html">SPONSORS — DNAを支えるパートナー
+      <svg viewBox="0 0 24 24"><path d="M4 11h12.17l-5.59-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4z"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <p class="f-dna" aria-hidden="true">DNA.</p>
+  <div class="f-links">
+    <a href="index.html">TOP</a>
+    <a href="profile.html">PROFILE</a>
+    <a href="sponsors.html">SPONSORS</a>
+  </div>
+  <p class="f-note">&copy; YOSHIKI NAKAHARA — ALL RIGHTS RESERVED</p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

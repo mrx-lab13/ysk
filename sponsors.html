@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPONSORS | 中原由貴 "DNA" — YOSHIKI NAKAHARA</title>
+<meta name="description" content="総合格闘家 中原由貴（DNA）を支えるスポンサー・パートナー一覧。スポンサー・サポーター募集中。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ===== SPONSOR GRID ===== */
+.tier-label{
+  font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--red);
+  margin:64px 0 20px;
+  display:flex;align-items:center;gap:14px;
+}
+.tier-label:first-of-type{margin-top:0}
+.tier-label::after{content:'';flex:1;height:1px;background:var(--line-w)}
+.sponsor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sponsor-grid.main{grid-template-columns:repeat(2,1fr)}
+@media(max-width:800px){
+  .sponsor-grid,.sponsor-grid.main{grid-template-columns:1fr}
+}
+.sponsor-card{
+  border:1px solid var(--line-w);
+  background:var(--pure);
+  padding:0;
+  display:flex;flex-direction:column;
+  transition:border-color .3s,transform .3s;
+}
+.sponsor-card:hover{border-color:var(--ink);transform:translateY(-4px)}
+.sponsor-logo{
+  aspect-ratio:16/7;
+  display:flex;align-items:center;justify-content:center;
+  border-bottom:1px solid var(--line-w);
+  padding:24px;
+  background:#fafafa;
+}
+.sponsor-logo img{max-height:100%;object-fit:contain}
+.sponsor-logo .logo-ph{
+  font-family:var(--display);
+  font-size:26px;letter-spacing:.08em;color:#c8c8c5;
+}
+.sponsor-body{padding:22px 24px 26px}
+.sponsor-name{font-family:var(--display);font-size:19px;letter-spacing:.04em;color:var(--ink);margin-bottom:8px}
+.sponsor-desc{font-size:12.5px;line-height:1.9;color:#777}
+.sponsor-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--red);
+  margin-top:14px;
+}
+.sponsor-link svg{width:11px;height:11px;fill:currentColor}
+.sponsor-link:hover{text-decoration:underline}
+
+/* ===== RECRUIT (BLACK) ===== */
+.recruit-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+@media(max-width:800px){.recruit-grid{grid-template-columns:1fr}}
+.recruit-title{
+  font-family:var(--display);
+  font-size:clamp(34px,6vw,60px);
+  line-height:1.05;letter-spacing:.02em;color:var(--pure);
+  margin-bottom:24px;
+}
+.recruit-title .r{color:var(--red)}
+.recruit-copy{font-size:14.5px;line-height:2.15;color:#aaa}
+.benefit-list{list-style:none;margin-top:8px}
+.benefit-list li{
+  display:flex;gap:16px;align-items:flex-start;
+  padding:20px 0;
+  border-bottom:1px solid var(--line);
+}
+.benefit-list li:first-child{border-top:1px solid var(--line)}
+.benefit-list svg{width:20px;height:20px;fill:var(--red);flex-shrink:0;margin-top:2px}
+.benefit-list .b-title{font-weight:700;font-size:14px;letter-spacing:.05em;margin-bottom:4px}
+.benefit-list .b-text{font-size:12.5px;line-height:1.85;color:#999}
+.recruit-cta{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="メインナビゲーション">
+  <a class="nav-logo" href="index.html">DNA<span class="dot">.</span></a>
+  <button class="nav-toggle" aria-label="メニュー" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="index.html">TOP</a></li>
+    <li><a href="profile.html">PROFILE</a></li>
+    <li><a href="index.html#blackcombat">BLACK COMBAT</a></li>
+    <li><a href="sponsors.html" class="active">SPONSORS</a></li>
+    <li><a href="index.html#follow">FOLLOW</a></li>
+  </ul>
+</nav>
+
+<!-- ============ PAGE HERO ============ -->
+<header class="page-hero">
+  <span class="ghost" aria-hidden="true">DNA.</span>
+  <div class="wrap">
+    <p class="ph-label">PARTNERS &amp; SUPPORTERS</p>
+    <h1 class="ph-title">SPONSORS</h1>
+  </div>
+</header>
+
+<!-- ============ SPONSORS (WHITE) ============ -->
+<section class="section white">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title">PARTNERS</h2>
+      <span class="sec-label">DNAの闘いを支える皆様</span>
+    </div>
+
+    <p class="tier-label reveal">MAIN SPONSOR</p>
+    <div class="sponsor-grid main reveal">
+      <!-- ロゴ画像がある場合：.sponsor-logo 内の .logo-ph を <img src="..." alt="社名"> に差し替え -->
+      <a class="sponsor-card" href="#" target="_blank" rel="noopener">
+        <div class="sponsor-logo"><span class="logo-ph">YOUR LOGO</span></div>
+        <div class="sponsor-body">
+          <p class="sponsor-name">メインスポンサー枠</p>
+          <p class="sponsor-desc">企業名・ブランド紹介文がここに入ります。事業内容やDNAとの取り組みを掲載。</p>
+          <span class="sponsor-link">VISIT WEBSITE
+            <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z"/></svg>
+          </span>
+        </div>
+      </a>
+      <a class="sponsor-card" href="#" target="_blank" rel="noopener">
+        <div class="sponsor-logo"><span class="logo-ph">YOUR LOGO</span></div>
+        <div class="sponsor-body">
+          <p class="sponsor-name">メインスポンサー枠</p>
+          <p class="sponsor-desc">企業名・ブランド紹介文がここに入ります。事業内容やDNAとの取り組みを掲載。</p>
+          <span class="sponsor-link">VISIT WEBSITE
+            <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z"/></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <p class="tier-label reveal">SPONSORS</p>
+    <div class="sponsor-grid reveal">
+      <a class="sponsor-card" href="#" target="_blank" rel="noopener">
+        <div class="sponsor-logo"><span class="logo-ph">YOUR LOGO</span></div>
+        <div class="sponsor-body">
+          <p class="sponsor-name">スポンサー枠</p>
+          <p class="sponsor-desc">企業名・紹介文がここに入ります。</p>
+        </div>
+      </a>
+      <a class="sponsor-card" href="#" target="_blank" rel="noopener">
+        <div class="sponsor-logo"><span class="logo-ph">YOUR LOGO</span></div>
+        <div class="sponsor-body">
+          <p class="sponsor-name">スポンサー枠</p>
+          <p class="sponsor-desc">企業名・紹介文がここに入ります。</p>
+        </div>
+      </a>
+      <a class="sponsor-card" href="#" target="_blank" rel="noopener">
+        <div class="sponsor-logo"><span class="logo-ph">YOUR LOGO</span></div>
+        <div class="sponsor-body">
+          <p class="sponsor-name">スポンサー枠</p>
+          <p class="sponsor-desc">企業名・紹介文がここに入ります。</p>
+        </div>
+      </a>
+    </div>
+
+    <p class="tier-label reveal">SUPPORTERS</p>
+    <div class="sponsor-grid reveal">
+      <a class="sponsor-card" href="#" target="_blank" rel="noopener">
+        <div class="sponsor-logo"><span class="logo-ph">YOUR LOGO</span></div>
+        <div class="sponsor-body">
+          <p class="sponsor-name">サポーター枠</p>
+          <p class="sponsor-desc">個人・店舗サポーター向けの枠です。</p>
+        </div>
+      </a>
+      <a class="sponsor-card" href="#" target="_blank" rel="noopener">
+        <div class="sponsor-logo"><span class="logo-ph">YOUR LOGO</span></div>
+        <div class="sponsor-body">
+          <p class="sponsor-name">サポーター枠</p>
+          <p class="sponsor-desc">個人・店舗サポーター向けの枠です。</p>
+        </div>
+      </a>
+      <a class="sponsor-card" href="#" target="_blank" rel="noopener">
+        <div class="sponsor-logo"><span class="logo-ph">YOUR LOGO</span></div>
+        <div class="sponsor-body">
+          <p class="sponsor-name">サポーター枠</p>
+          <p class="sponsor-desc">個人・店舗サポーター向けの枠です。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECRUIT (BLACK) ============ -->
+<section class="section black" id="recruit">
+  <div class="wrap">
+    <div class="recruit-grid">
+      <div class="reveal">
+        <h2 class="recruit-title">DNAと共に、<br>世界へ<span class="r">。</span></h2>
+        <p class="recruit-copy">中原由貴のスポンサー・サポーターを募集しています。BLACK COMBATという韓国最大級の舞台で闘う日本人ファイターを、企業・店舗・個人の立場から支えていただけるパートナーを求めています。試合ウェアへのロゴ掲出、SNS・YouTubeでの露出、本サイトへの掲載など、規模に応じたプランをご用意します。</p>
+        <div class="recruit-cta">
+          <a class="btn" href="https://www.instagram.com/yoshiki_nakahara/" target="_blank" rel="noopener">DMで問い合わせる
+            <svg viewBox="0 0 24 24"><path d="M4 11h12.17l-5.59-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4z"/></svg>
+          </a>
+        </div>
+      </div>
+      <ul class="benefit-list reveal">
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/></svg>
+          <div>
+            <p class="b-title">試合ウェア・ケージサイドでの露出</p>
+            <p class="b-text">BLACK COMBATの配信・会場でロゴが世界に露出します。</p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M21 6h-7.59l3.29-3.29L16 2l-4 4-4-4-.71.71L10.59 6H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 14H3V8h18v12zM9 10v8l7-4z"/></svg>
+          <div>
+            <p class="b-title">SNS・YouTubeでの発信</p>
+            <p class="b-text">X・Instagram・YouTubeチャンネルを通じてスポンサー様を紹介します。</p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          <div>
+            <p class="b-title">パーソナルトレーニング等の特典</p>
+            <p class="b-text">現役プロファイターによるトレーニング指導など、プランに応じた特典をご用意。</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <p class="f-dna" aria-hidden="true">DNA.</p>
+  <div class="f-links">
+    <a href="index.html">TOP</a>
+    <a href="profile.html">PROFILE</a>
+    <a href="sponsors.html">SPONSORS</a>
+  </div>
+  <p class="f-note">&copy; YOSHIKI NAKAHARA — ALL RIGHTS RESERVED</p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
