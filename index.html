@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>中原由貴 "DNA" | YOSHIKI NAKAHARA — BLACK COMBAT FIGHTER</title>
-<meta name="description" content="総合格闘家 中原由貴（DNA）オフィシャルサイト。広島県尾道市出身、マッハ道場所属。元GLADIATORフェザー級王者。BLACK COMBATと契約。">
+<title>YOSHIKI "DNA" NAKAHARA | BLACK COMBAT JAPANESE FEATHERWEIGHT</title>
+<meta name="description" content="BLACK COMBATに参戦する日本人フェザー級ファイター、YOSHIKI 'DNA' NAKAHARA公式サイト。元GLADIATOR王者、PANCRASEフェザー級1位、ONE/RIZINを経て韓国へ。">
 <meta property="og:title" content='中原由貴 "DNA" | YOSHIKI NAKAHARA'>
 <meta property="og:description" content="BLACK COMBAT FIGHTER — 総合格闘家 中原由貴オフィシャルサイト">
 <meta property="og:type" content="website">
 <meta property="og:image" content="hero-portrait.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Noto+Sans+JP:wght@300;400;500;700;900&amp;family=Noto+Sans+KR:wght@300;400;500;700;900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
 /* ================= HERO ================= */
@@ -21,7 +21,10 @@
   display:flex;align-items:center;
   padding:130px 22px 80px;
   overflow:hidden;
-  background:var(--bg);
+  background:
+    linear-gradient(90deg,rgba(5,5,5,.98) 0%,rgba(5,5,5,.74) 52%,rgba(5,5,5,.96) 100%),
+    url('fight-02.jpg') center/cover no-repeat,
+    var(--bg);
 }
 #helix{position:absolute;inset:0;width:100%;height:100%;opacity:.45;z-index:1}
 .hero-inner{
@@ -45,18 +48,18 @@
 .hero .a7{animation:rise 1.1s var(--ease) .65s both}
 
 .hero-tag{
-  font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:#c9c9c9;
+  font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:#e5d7b6;
   margin-bottom:18px;display:flex;align-items:center;gap:12px;
 }
 .hero-tag::before{content:'';width:36px;height:2px;background:var(--red)}
 .hero-dna{
   font-family:var(--display);
-  font-size:clamp(110px,16vw,230px);
+  font-size:clamp(98px,15vw,220px);
   line-height:.82;letter-spacing:.01em;
   user-select:none;
   background:
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.12' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E"),
-    linear-gradient(180deg,#ffffff 0%,#b9b9b6 100%);
+    linear-gradient(180deg,#ffffff 0%,#d6a84f 52%,#b9b9b6 100%);
   background-blend-mode:multiply;
   -webkit-background-clip:text;background-clip:text;
   color:transparent;
@@ -71,6 +74,7 @@
 .hero-name-en .jp{
   font-family:var(--body);font-weight:900;color:var(--pure);
   font-size:clamp(18px,2.6vw,30px);letter-spacing:.14em;margin-left:16px;vertical-align:middle;
+  white-space:nowrap;
 }
 .hero-tagline{
   margin-top:14px;
@@ -84,24 +88,18 @@
   font-size:clamp(11px,1.6vw,13.5px);
   letter-spacing:.12em;color:#cfcfcf;
 }
+.hero-korean-call{
+  margin-top:16px;
+  font-family:var(--body);
+  font-weight:900;
+  font-size:clamp(22px,3vw,34px);
+  letter-spacing:.08em;
+  color:var(--pure);
+  line-height:1.3;
+}
+.hero-korean-call span{color:var(--gold)}
 .hero-copy .r{color:var(--red);font-weight:600}
 .hero-ctas{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
-.walkout{
-  margin-top:28px;
-  display:inline-flex;align-items:center;gap:14px;
-  border-left:3px solid var(--red);
-  padding:10px 18px;
-  background:rgba(225,6,0,.07);
-}
-.walkout svg{width:18px;height:18px;fill:var(--red);flex-shrink:0}
-.walkout .w-label{font-family:var(--mono);font-size:9px;letter-spacing:.3em;color:var(--gray)}
-.walkout .w-song{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--pure);font-weight:600;margin-top:3px}
-.eq{display:inline-flex;align-items:flex-end;gap:2px;height:16px;margin-left:6px}
-.eq i{width:3px;background:var(--red);animation:eq 1s ease-in-out infinite}
-.eq i:nth-child(2){animation-delay:.2s}
-.eq i:nth-child(3){animation-delay:.45s}
-.eq i:nth-child(4){animation-delay:.1s}
-@keyframes eq{0%,100%{height:4px}50%{height:15px}}
 
 /* hero photo — never cropped */
 .hero-photo{position:relative;max-width:420px;justify-self:center}
@@ -116,8 +114,8 @@
 }
 /* BLACK COMBAT side panel */
 .bc-panel{
-  border:1px solid var(--line2);
-  background:rgba(15,13,13,.85);
+  border:1px solid rgba(214,168,79,.42);
+  background:linear-gradient(180deg,rgba(15,15,15,.88),rgba(2,2,2,.92));
   padding:34px 28px;
   position:relative;
   backdrop-filter:blur(4px);
@@ -131,12 +129,22 @@
   letter-spacing:.04em;line-height:1.05;color:var(--pure);
 }
 .bc-panel .bp-sub{
-  font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--red);
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold);
   margin-top:8px;padding-bottom:18px;border-bottom:1px solid #333;
 }
 .bc-panel .bp-copy{
   margin-top:18px;
   font-size:13.5px;font-weight:700;line-height:2.3;letter-spacing:.1em;color:#e8e8e6;
+}
+.bc-panel .bp-note{
+  margin-top:22px;
+  padding-top:16px;
+  border-top:1px solid #333;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  line-height:1.9;
+  color:#a79b80;
 }
 .bc-panel .bp-copy .r{color:var(--red)}
 .scroll-cue{
@@ -150,11 +158,13 @@
 }
 @keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* ================= TICKER ================= */
+@media(max-width:520px){.hero-dna{font-size:84px}}
+@media(max-width:380px){.hero-dna{font-size:66px}}
+
 .ticker{
   border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);
-  background:#0d0c0c;
+  background:#050505;
   overflow:hidden;white-space:nowrap;
   padding:16px 0;position:relative;
 }
@@ -166,12 +176,13 @@
   margin-right:60px;
 }
 .ticker-track span.red{-webkit-text-stroke:1px var(--red)}
+.ticker-track span.gold{-webkit-text-stroke:1px var(--gold)}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ================= ICON STRIP ================= */
-.icon-strip{background:#0e0d0d;border-bottom:1px solid var(--line)}
-.is-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
-@media(max-width:1000px){.is-grid{grid-template-columns:repeat(2,1fr)}.is-item:last-child{grid-column:1/-1}}
+.icon-strip{background:#080808;border-bottom:1px solid var(--line)}
+.is-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.is-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.is-grid{grid-template-columns:1fr}}
 .is-item{
   display:flex;align-items:center;gap:14px;
@@ -186,10 +197,10 @@
 .is-item .i-label{font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:#8d8d8d}
 .is-item .i-value{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--pure);margin-top:4px}
 .is-item .i-value .r{color:var(--red)}
+.is-item .i-value .g{color:var(--gold)}
 
 /* ================= STORY + WALKOUT ================= */
-.story-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
-@media(max-width:900px){.story-grid{grid-template-columns:1fr}}
+.story-grid{display:grid;grid-template-columns:1fr;gap:16px}
 .story-title{
   font-family:var(--display);
   font-size:clamp(34px,5.5vw,58px);
@@ -200,31 +211,6 @@
 .story-copy{font-size:14px;line-height:2.25;color:var(--dim);max-width:580px}
 .story-copy strong{color:var(--red)}
 .story-photo{margin-top:32px}
-.wk-panel{
-  background:linear-gradient(150deg,#1a0403 0%,#3d0806 45%,#8f0c06 130%);
-  border:1px solid #4a0f0a;
-  display:flex;flex-direction:column;justify-content:center;
-}
-.wk-panel .p-label{color:#ffb3ae}
-.wk-title{
-  font-family:var(--display);
-  font-size:clamp(28px,4vw,44px);
-  line-height:1.05;letter-spacing:.03em;color:var(--pure);
-}
-.wk-title .damn{color:var(--red-hot)}
-.wk-player{display:flex;align-items:center;gap:18px;margin:30px 0}
-.wk-play{
-  width:56px;height:56px;border-radius:50%;
-  background:var(--red);display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;box-shadow:0 0 34px rgba(225,6,0,.55);
-  animation:pulse 2.4s ease-in-out infinite;
-}
-@keyframes pulse{0%,100%{box-shadow:0 0 22px rgba(225,6,0,.4)}50%{box-shadow:0 0 44px rgba(225,6,0,.75)}}
-.wk-play svg{width:20px;height:20px;fill:#fff;margin-left:3px}
-.wk-wave{display:flex;align-items:center;gap:3px;height:34px;flex:1;overflow:hidden}
-.wk-wave i{width:3px;background:rgba(255,255,255,.75);animation:wave 1.2s ease-in-out infinite}
-@keyframes wave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
-.wk-copy{font-family:var(--mono);font-size:12px;letter-spacing:.1em;line-height:2.1;color:#ffd9d6}
 
 /* ================= CAREER CARDS ================= */
 .career-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
@@ -251,6 +237,19 @@
 .bc-statement{font-size:clamp(20px,3.4vw,30px);font-weight:900;line-height:1.7;letter-spacing:.04em;color:var(--pure)}
 .bc-statement em{font-style:normal;background:var(--pure);color:#0a0a0a;padding:0 10px}
 .bc-copy{font-size:14.5px;line-height:2.15;color:#a8a8a6;margin-top:26px}
+.bc-fan-points{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}
+.bc-fan-points p{
+  border:1px solid var(--line);
+  background:#0b0b0b;
+  padding:18px 14px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  line-height:1.7;
+  color:#cfc6b6;
+}
+.bc-fan-points strong{display:block;color:var(--gold);font-family:var(--display);font-size:20px;letter-spacing:.06em;margin-bottom:4px}
+@media(max-width:620px){.bc-fan-points{grid-template-columns:1fr}}
 .corner-duel{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2)}
 .corner{padding:44px 24px;text-align:center;transition:transform .35s var(--ease)}
 .corner:hover{transform:scale(1.03)}
@@ -259,6 +258,7 @@
 .corner.w{background:var(--pure);color:#0a0a0a}
 .corner.b{background:#0a0a0a;color:var(--pure)}
 .corner.b .c-word{color:var(--red)}
+@media(max-width:480px){.corner{padding:26px 12px}}
 
 /* ================= UP NEXT + CTA ================= */
 .next-row{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
@@ -284,6 +284,10 @@
 .cta-banner .cb-label{font-family:var(--mono);font-size:10px;letter-spacing:.25em;color:#ffd0cc;margin-bottom:12px}
 .cta-banner .cb-title{font-family:var(--display);font-size:clamp(26px,4vw,42px);letter-spacing:.04em;color:var(--pure);line-height:1.1;margin-bottom:10px}
 .cta-banner .cb-sub{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:#ffb9b4;margin-bottom:26px}
+@media(max-width:640px){
+  .cta-banner{flex-direction:column;align-items:flex-start;gap:22px}
+  .cta-banner .vert{writing-mode:horizontal-tb;font-size:13px;letter-spacing:.4em;color:rgba(255,255,255,.5)}
+}
 
 /* ================= FOLLOW ================= */
 .sns-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -300,27 +304,59 @@
 .sns-card .s-name{font-family:var(--display);font-size:20px;letter-spacing:.05em}
 .sns-card .s-id{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#8d8d8d;margin-top:4px;transition:color .3s}
 .sns-card:hover .s-id{color:rgba(255,255,255,.8)}
+.instagram-feed{
+  margin-top:18px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(18,18,18,.92),rgba(5,5,5,.96));
+  padding:18px;
+  position:relative;
+  overflow:hidden;
+}
+.instagram-feed::before{
+  content:'';position:absolute;top:-1px;left:-1px;width:46px;height:46px;
+  border-top:3px solid var(--red);border-left:3px solid var(--red);
+  pointer-events:none;z-index:2;
+}
+.instagram-feed .feed-label{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.22em;
+  color:var(--gold);
+  margin-bottom:14px;
+}
+.instagram-feed .lightwidget-widget{
+  display:block;
+  width:100%;
+  min-height:360px;
+}
+@media(max-width:700px){
+  .instagram-feed{padding:12px;margin-top:14px}
+  .instagram-feed .lightwidget-widget{min-height:520px}
+}
 </style>
 </head>
 <body>
 
 <nav class="nav" aria-label="メインナビゲーション">
   <a class="nav-logo" href="index.html">DNA<span class="dot">.</span></a>
-  <button class="nav-toggle" aria-label="メニュー" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
   <ul class="nav-links">
-    <li><a href="index.html" class="active">HOME</a></li>
-    <li><a href="profile.html">PROFILE</a></li>
-    <li><a href="profile.html#career">CAREER</a></li>
-    <li><a href="sponsors.html">SPONSORS</a></li>
-    <li><a href="sponsors.html#recruit">CONTACT</a></li>
+    <li><a href="index.html" class="active" data-ko="홈">HOME</a></li>
+    <li><a href="profile.html" data-ko="프로필">PROFILE</a></li>
+    <li><a href="profile.html#career" data-ko="커리어">CAREER</a></li>
+    <li><a href="sponsors.html" data-ko="스폰서">SPONSORS</a></li>
+    <li><a href="sponsors.html#recruit" data-ko="문의">CONTACT</a></li>
   </ul>
-  <ul class="nav-socials" aria-label="SNS">
-    <li><a href="https://www.instagram.com/yoshiki_nakahara/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></li>
-    <li><a href="https://x.com/yoshikinakahara" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></li>
-    <li><a href="https://www.youtube.com/@YOSHIKI-NAKAHARA" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
-  </ul>
+  <div class="nav-right">
+    <button class="lang-toggle" data-lang-toggle type="button" aria-label="한국어로 전환">한국어</button>
+    <ul class="nav-socials" aria-label="SNS">
+      <li><a href="https://www.instagram.com/yoshiki_nakahara/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></li>
+      <li><a href="https://x.com/yoshikinakahara" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></li>
+      <li><a href="https://www.youtube.com/@YOSHIKI-NAKAHARA" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="メニュー" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
 
 <!-- ============ HERO ============ -->
@@ -328,25 +364,19 @@
   <canvas id="helix" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <div>
-      <p class="hero-tag a1">BLACK COMBAT FIGHTER — FEATHERWEIGHT</p>
+      <p class="hero-tag a1">BLACK COMBAT JAPANESE FEATHERWEIGHT</p>
       <h1 class="hero-dna a2">DNA</h1>
       <p class="hero-name-en a3">YOSHIKI NAKAHARA<span class="jp">中原由貴</span></p>
-      <p class="hero-tagline a3">闘う遺伝子</p>
-      <p class="hero-copy a4">闘う理由は、血の中<span class="r">（DNA）</span>にある。</p>
+      <p class="hero-tagline a3" data-ko="일본에서 온 검은 도전자">日本から来た黒い挑戦者</p>
+      <p class="hero-korean-call a4" data-ko="블랙컴뱃 팬 여러분,<br><span>새로운 적이 도착했습니다.</span>">BLACK COMBATファンへ。<br><span>新しい敵が来た。</span></p>
+      <p class="hero-copy a4" data-ko="GLADIATOR 챔피언, PANCRASE 1위, ONE/RIZIN을 거친 페더급. 이름은 DNA. 싸움은 피 속에 있다.">GLADIATOR王者、PANCRASE 1位、ONE/RIZINを経たフェザー級。名前はDNA。闘いは血の中にある。</p>
       <div class="hero-ctas a5">
         <a class="btn-solid" href="profile.html">VIEW PROFILE
           <svg viewBox="0 0 24 24"><path d="M4 11h12.17l-5.59-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4z"/></svg>
         </a>
-        <a class="btn-ghost" href="https://www.youtube.com/@YOSHIKI-NAKAHARA" target="_blank" rel="noopener">WATCH HIGHLIGHTS
+        <a class="btn-ghost" href="https://www.youtube.com/@YOSHIKI-NAKAHARA" target="_blank" rel="noopener" data-ko="영상 보기">WATCH HIGHLIGHTS
           <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
         </a>
-      </div>
-      <div class="walkout a5">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
-        <div>
-          <p class="w-label">WALKOUT SONG</p>
-          <p class="w-song">KENDRICK LAMAR — "DNA."<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></p>
-        </div>
       </div>
     </div>
     <div class="hero-photo a6">
@@ -354,8 +384,9 @@
     </div>
     <aside class="bc-panel a7">
       <p class="bp-title">BLACK COMBAT</p>
-      <p class="bp-sub">CONTRACTED FIGHTER</p>
-      <p class="bp-copy">エルボー。<br>スタンピング。<br>サッカーキック。<br>最も苛烈な舞台で、<br><span class="r">"DNA"</span>が目覚める。</p>
+      <p class="bp-sub">KOREA ARC / NEW OPPONENT</p>
+      <p class="bp-copy" data-ko="엘보.<br>스탬핑.<br>사커킥.<br>피하지 않는다.<br><span class=&quot;r&quot;>&quot;DNA&quot;</span>는 블랙 케이지에서 증명한다.">エルボー。<br>スタンピング。<br>サッカーキック。<br>逃げない。<br><span class="r">"DNA"</span>は黒いケージで証明する。</p>
+      <p class="bp-note" data-ko="JUDO BASE / MACH DOJO / EX-GLADIATOR CHAMPION / RIZIN VETERAN">JUDO BASE / MACH DOJO / EX-GLADIATOR CHAMPION / RIZIN VETERAN</p>
     </aside>
   </div>
   <div class="scroll-cue"><span>SCROLL</span><span class="bar"></span></div>
@@ -364,7 +395,7 @@
 <!-- ============ TICKER ============ -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span>YOSHIKI "DNA" NAKAHARA</span><span class="red">BLACK COMBAT</span><span>MACH DOJO</span><span>EX-GLADIATOR CHAMPION</span><span class="red">KENDRICK LAMAR — DNA.</span><span>FEATHERWEIGHT</span><span>YOSHIKI "DNA" NAKAHARA</span><span class="red">BLACK COMBAT</span><span>MACH DOJO</span><span>EX-GLADIATOR CHAMPION</span><span class="red">KENDRICK LAMAR — DNA.</span><span>FEATHERWEIGHT</span>
+    <span>YOSHIKI "DNA" NAKAHARA</span><span class="red">BLACK COMBAT</span><span class="gold">KOREA ARC</span><span>JAPAN FEATHERWEIGHT</span><span>EX-GLADIATOR CHAMPION</span><span class="red">BLACK CAGE READY</span><span>YOSHIKI "DNA" NAKAHARA</span><span class="red">BLACK COMBAT</span><span class="gold">KOREA ARC</span><span>JAPAN FEATHERWEIGHT</span><span>EX-GLADIATOR CHAMPION</span><span class="red">BLACK CAGE READY</span>
   </div>
 </div>
 
@@ -373,23 +404,19 @@
   <div class="is-grid">
     <div class="is-item">
       <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.93 9h-3.98a15.7 15.7 0 0 0-1.4-6.32A8.02 8.02 0 0 1 19.93 11zM12 4.04c.83 1.2 1.85 3.6 2 6.96h-4c.15-3.36 1.17-5.76 2-6.96zM4.07 13h3.98c.14 2.4.62 4.6 1.4 6.32A8.02 8.02 0 0 1 4.07 13zm3.98-2H4.07a8.02 8.02 0 0 1 5.38-6.32A15.7 15.7 0 0 0 8.05 11zM12 19.96c-.83-1.2-1.85-3.6-2-6.96h4c-.15 3.36-1.17 5.76-2 6.96zm2.55-.64c.78-1.72 1.26-3.92 1.4-6.32h3.98a8.02 8.02 0 0 1-5.38 6.32z"/></svg>
-      <div><p class="i-label">FIGHTER</p><p class="i-value">JAPANESE MMA FIGHTER</p></div>
+      <div><p class="i-label">FIGHTER</p><p class="i-value" data-ko="일본 페더급">JAPANESE FEATHERWEIGHT</p></div>
     </div>
     <div class="is-item">
       <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/></svg>
-      <div><p class="i-label">PROMOTION</p><p class="i-value">BLACK COMBAT <span class="r">CONTRACTED</span></p></div>
+      <div><p class="i-label">PROMOTION</p><p class="i-value">BLACK COMBAT <span class="g">KOREA</span></p></div>
     </div>
     <div class="is-item">
       <svg viewBox="0 0 24 24"><path d="M7 2c0 3.5 2 5.5 5 7.5S17 13 17 17v5h-2v-5c0-3.5-2-5.5-5-7.5S5 6 5 2h2zm10 0h2c0 3.5-2 5.5-5 7.5l-.83.56-1.44-1.4C14.9 7.2 17 5.3 17 2zM5 22c0-3.3 2.1-5.2 5.27-6.66l1.44 1.4L11 17c-3 2-4 3-4 5H5z"/></svg>
       <div><p class="i-label">NICKNAME</p><p class="i-value" style="color:var(--red)">DNA</p></div>
     </div>
     <div class="is-item">
-      <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
-      <div><p class="i-label">WALKOUT SONG</p><p class="i-value">KENDRICK LAMAR <span class="r">"DNA."</span></p></div>
-    </div>
-    <div class="is-item">
       <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-      <div><p class="i-label">TEAM / CLASS</p><p class="i-value">MACH DOJO — FEATHERWEIGHT</p></div>
+      <div><p class="i-label">STYLE</p><p class="i-value" data-ko="유도 베이스 — 피니시 지향">JUDO BASE — FINISH HUNTER</p></div>
     </div>
   </div>
 </div>
@@ -399,24 +426,13 @@
   <div class="wrap">
     <div class="story-grid">
       <div class="panel corner-mark reveal">
-        <p class="p-label">STORY / ABOUT</p>
-        <p class="story-title">闘う理由は、<br>血の中<span class="r">（DNA）</span>にある。</p>
-        <p class="story-copy">広島県尾道市の柔道少年は、大怪我を乗り越え、寮生活と建設業のバイトで身体ひとつを鍛え上げ、日本と世界のトップ舞台を渡り歩いてきた。GLADIATOR王座、PANCRASE 1位、ONE Championship、そしてRIZIN。2026年、その闘いの遺伝子は韓国最大級の団体 <strong>BLACK COMBAT</strong> へ受け継がれる。</p>
+        <p class="p-label">WHY WATCH DNA?</p>
+        <p class="story-title" data-ko="다음은 <span class=&quot;r&quot;>한국</span>이다.">次は<span class="r">韓国</span>だ。</p>
+        <p class="story-copy" data-ko="나카하라 요시키, 링네임 &quot;DNA&quot;. 히로시마 오노미치에서 시작해 마하 도장에서 프로가 되었고, GLADIATOR 왕좌와 PANCRASE 1위를 거쳐 ONE Championship, RIZIN에서 싸웠다. 한국 팬에게 필요한 건 긴 설명이 아니다. 케이지 안에서 누가 진짜인지 보면 된다."><strong>中原由貴、リングネーム"DNA"。</strong>広島・尾道からマッハ道場へ。GLADIATOR王座、PANCRASE 1位、ONE Championship、RIZINを通ってきた。韓国のファンに必要なのは長い説明じゃない。ケージの中で、誰が本物か見ればいい。</p>
         <div class="story-photo photo">
           <img src="fight-01.jpg" alt="中原由貴 試合写真" loading="lazy">
           <p class="fp-cap"><span>RIZIN — SAITAMA SUPER ARENA</span><span class="red">PHOTO: RIZIN FF / SACHIKO HOTAKA</span></p>
         </div>
-      </div>
-      <div class="panel wk-panel reveal" data-d="1">
-        <p class="p-label">WALKOUT ENERGY: DNA</p>
-        <p class="wk-title">SOUND OF<br>THE <span class="damn">FIGHT</span></p>
-        <div class="wk-player" aria-hidden="true">
-          <span class="wk-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-          <span class="wk-wave">
-            <i style="height:30%;animation-delay:0s"></i><i style="height:60%;animation-delay:.1s"></i><i style="height:90%;animation-delay:.2s"></i><i style="height:45%;animation-delay:.3s"></i><i style="height:75%;animation-delay:.05s"></i><i style="height:100%;animation-delay:.25s"></i><i style="height:55%;animation-delay:.15s"></i><i style="height:80%;animation-delay:.35s"></i><i style="height:40%;animation-delay:.08s"></i><i style="height:95%;animation-delay:.28s"></i><i style="height:65%;animation-delay:.18s"></i><i style="height:85%;animation-delay:.02s"></i><i style="height:50%;animation-delay:.22s"></i><i style="height:70%;animation-delay:.12s"></i><i style="height:35%;animation-delay:.32s"></i><i style="height:88%;animation-delay:.06s"></i>
-          </span>
-        </div>
-        <p class="wk-copy">入場曲はケンドリック・ラマー「DNA.」。<br>その名の通り、闘いは血の中にある。<br>リングネーム"DNA"の由来がここに。</p>
       </div>
     </div>
 
@@ -424,27 +440,27 @@
       <a class="cc reveal" href="profile.html">
         <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
         <p class="cc-title">FIGHTER PROFILE</p>
-        <p class="cc-desc">プロフィール・ステータス・原点</p>
+        <p class="cc-desc" data-ko="프로필・스테이터스・원점">プロフィール・ステータス・原点</p>
       </a>
       <a class="cc reveal" data-d="1" href="profile.html#career">
         <svg viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5a2 2 0 0 0-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7a2 2 0 0 0-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
         <p class="cc-title">CAREER</p>
-        <p class="cc-desc">GRACHANからBLACK COMBATまでの軌跡</p>
+        <p class="cc-desc" data-ko="GRACHAN부터 BLACK COMBAT까지의 궤적">GRACHANからBLACK COMBATまでの軌跡</p>
       </a>
       <a class="cc reveal" data-d="2" href="profile.html#titles">
         <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
         <p class="cc-title">TITLES</p>
-        <p class="cc-desc">GLADIATOR王座・PANCRASE 1位ほか</p>
+        <p class="cc-desc" data-ko="GLADIATOR 챔피언・PANCRASE 랭킹 1위 외">GLADIATOR王座・PANCRASE 1位ほか</p>
       </a>
       <a class="cc reveal" data-d="3" href="sponsors.html">
         <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/></svg>
         <p class="cc-title">SPONSORS</p>
-        <p class="cc-desc">DNAを支えるパートナー・募集中</p>
+        <p class="cc-desc" data-ko="DNA를 지원하는 파트너・모집 중">DNAを支えるパートナー・募集中</p>
       </a>
       <a class="cc reveal" data-d="4" href="https://www.youtube.com/@YOSHIKI-NAKAHARA" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M10 8.64 15.27 12 10 15.36V8.64M8 5v14l11-7L8 5z"/></svg>
         <p class="cc-title">MEDIA</p>
-        <p class="cc-desc">YouTube — 動画・インタビュー</p>
+        <p class="cc-desc" data-ko="YouTube — 영상・인터뷰">YouTube — 動画・インタビュー</p>
       </a>
     </div>
   </div>
@@ -455,13 +471,18 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="ghost" aria-hidden="true">BLACK COMBAT</span>
-      <p class="label">新章 — 韓国へ</p>
+      <p class="label" data-ko="블랙컴뱃 팬을 위한 선언">BLACK COMBATファンへの宣戦布告</p>
       <h2 class="title">BLACK <span class="r">COMBAT</span></h2>
     </div>
     <div class="bc-grid">
       <div class="reveal">
-        <p class="bc-statement">白か、黒か。<br>勝者だけが<em>ブラックコーナー</em>に立つ。</p>
-        <p class="bc-copy">BLACK COMBATは、エルボー、スタンピング、サッカーキックを解禁した韓国最大級のMMA団体。無彩色の世界観の中、ブラックコーナーは強者の証。日本の叩き上げファイター"DNA"中原由貴が、この最も苛烈な舞台に挑む。</p>
+        <p class="bc-statement" data-ko="흰색인가, 검은색인가.<br>승자만이 <em>블랙 코너</em>에 선다.">白か、黒か。<br>勝者だけが<em>ブラックコーナー</em>に立つ。</p>
+        <p class="bc-copy" data-ko="BLACK COMBAT는 단순한 대회가 아니라 캐릭터, 스토리, 라이벌리를 함께 소비하는 한국형 MMA 엔터테인먼트다. 그래서 DNA는 조용한 이력서가 아니라, 한국 팬들이 판단할 수 있는 명확한 이야기로 온다. 일본에서 검증된 페더급. 유도 베이스. 큰 무대 경험. 그리고 BLACK COMBAT 룰을 피하지 않는 자세.">BLACK COMBATは、ただの大会ではなく、キャラクター、ストーリー、ライバル関係まで熱狂する韓国型MMAエンタメだ。だからDNAは静かな履歴書ではなく、韓国ファンが判断できる明快な物語として来る。日本で検証済みのフェザー級。柔道ベース。大舞台経験。そしてBLACK COMBATルールから逃げない姿勢。</p>
+        <div class="bc-fan-points">
+          <p data-ko="<strong>PROVEN</strong>GLADIATOR 챔피언 / PANCRASE 1위"><strong>PROVEN</strong>GLADIATOR王者 / PANCRASE 1位</p>
+          <p data-ko="<strong>STORY</strong>일본에서 한국으로 넘어온 도전자"><strong>STORY</strong>日本から韓国へ来た挑戦者</p>
+          <p data-ko="<strong>STYLE</strong>유도 베이스, 케이지에서 증명"><strong>STYLE</strong>柔道ベース、ケージで証明</p>
+        </div>
       </div>
       <div class="corner-duel reveal" data-d="1" aria-hidden="true">
         <div class="corner w">
@@ -484,18 +505,18 @@
       <div class="panel corner-mark reveal">
         <p class="p-label">UP NEXT</p>
         <p class="next-date">COMING SOON</p>
-        <p class="next-info"><span class="r">BLACK COMBAT</span><br>次戦情報は SNS で発表<br>STAY TUNED</p>
+        <p class="next-info" data-ko="<span class=&quot;r&quot;>BLACK COMBAT</span><br>상대・일정 발표를 기다려 주세요<br>한국 팬 여러분, 곧 만납시다"><span class="r">BLACK COMBAT</span><br>対戦相手・日程の発表をお待ちください<br>韓国のファンへ、もうすぐ会いましょう</p>
       </div>
       <div class="cta-banner reveal" data-d="1">
         <div>
-          <p class="cb-label">BUILT ON DISCIPLINE. DRIVEN BY INSTINCT.</p>
-          <p class="cb-title">LET'S WORK TOGETHER</p>
-          <p class="cb-sub">SPONSORSHIPS / PARTNERSHIPS / INQUIRIES</p>
+          <p class="cb-label">KOREA ARC STARTS HERE</p>
+          <p class="cb-title" data-ko="DNA와 함께 한국 무대로">DNAと韓国の舞台へ</p>
+          <p class="cb-sub" data-ko="SPONSORSHIPS / PARTNERSHIPS / MEDIA">SPONSORSHIPS / PARTNERSHIPS / MEDIA</p>
           <a class="btn-black" href="sponsors.html#recruit">CONTACT US
             <svg viewBox="0 0 24 24"><path d="M4 11h12.17l-5.59-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4z"/></svg>
           </a>
         </div>
-        <span class="vert" aria-hidden="true">闘う進化</span>
+        <span class="vert" aria-hidden="true" data-ko="공투 선언">共闘宣言</span>
       </div>
     </div>
   </div>
@@ -506,7 +527,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="ghost" aria-hidden="true">FOLLOW</span>
-      <p class="label">SNS・応援はこちら</p>
+      <p class="label" data-ko="팔로우・응원・DM">フォロー・応援・DM</p>
       <h2 class="title">FOLLOW</h2>
     </div>
     <div class="sns-grid">
@@ -523,6 +544,11 @@
         <div><p class="s-name">YOUTUBE</p><p class="s-id">中原由貴 YOSHIKI NAKAHARA</p></div>
       </a>
     </div>
+    <div class="instagram-feed reveal" data-d="3">
+      <p class="feed-label" data-ko="INSTAGRAM — 최신 포스트">INSTAGRAM — 最新ポスト</p>
+      <script src="https://cdn.lightwidget.com/widgets/lightwidget.js"></script>
+      <iframe src="https://lightwidget.com/widgets/e3b5e219b27d54c0b6f0053c5682722a.html" scrolling="no" allowtransparency="true" class="lightwidget-widget" title="Yoshiki Nakahara Instagram feed" style="width:100%;border:0;overflow:hidden;"></iframe>
+    </div>
   </div>
 </section>
 
@@ -531,7 +557,7 @@
   <div class="f-giant" aria-hidden="true"><span>DNA.</span></div>
   <div class="f-bar">
     <p class="f-name">YOSHIKI NAKAHARA<span class="jp">中原由貴</span></p>
-    <p class="f-mid">BLACK COMBAT <span class="r">CONTRACTED FIGHTER</span> — 闘う理由は、血の中にある。</p>
+    <p class="f-mid" data-ko="BLACK COMBAT <span class=&quot;r&quot;>CONTRACTED FIGHTER</span> — 싸우는 이유는 피 속에 있다.">BLACK COMBAT <span class="r">CONTRACTED FIGHTER</span> — 闘う理由は、血の中にある。</p>
     <p class="f-copy">&copy; YOSHIKI NAKAHARA. ALL RIGHTS RESERVED.</p>
   </div>
 </footer>
